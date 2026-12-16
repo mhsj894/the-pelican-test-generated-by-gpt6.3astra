@@ -216,7 +216,7 @@ function bridge(c) {
       )
     }
   }
-  for (let k = 0; k < 19; k++) {
+  for (let k = 0; k < 22; k++) {
     let x = k * 109,
       h = 573 + 0.06 * x
     path(c, 'M' + x + ' ' + h + ' q-10 -73 -8 -138 l14 -2 17 139Z', '#452a2a', dark, 2)
@@ -226,7 +226,7 @@ function bridge(c) {
     let y = 431 + 68 * j
     for (let i = 0; i < 15; i++) {
       let arr = []
-      for (let x = 0; x < 1900; x += 25) arr.push([x, y + 2 * sin(x * 0.01) + x * 0.06 + i * 0.92 + r()])
+      for (let x = 0; x < 2230; x += 25) arr.push([x, y + 2 * sin(x * 0.01) + x * 0.06 + i * 0.92 + r()])
       poly(c, arr, null, ochre[(i + j * 3) % 8], 2.6, false)
     }
   }
@@ -234,13 +234,28 @@ function bridge(c) {
 function walker(c, t, a) {
   let r = rand(758),
     Y = -200 - 18 * a
-  path(
-    c,
-    'M-50 7 C-60 -63 -25 -70 -44 -136 Q-47 -175 5 -181 C68 -183 39 -123 40 -80 Q26 -26 55 11 Q7 24 -50 7Z',
-    '#171f2a',
-    dark,
-    4,
-  )
+  // Counterweight on the heels as the walker recoils from the bell.
+  oval(c, 0, 4, 71, 7, '#1b151b77')
+  for (const d of [-1, 1])
+    group(
+      c,
+      d * 23,
+      0,
+      d,
+      () => {
+        path(c, 'M-10 -39 L7 -36 L12 -13 Q32 -12 34 -4 L31 1 H-12Z', '#131623', dark, 3)
+        path(c, 'M13 -9 L24 -8 L29 -5', null, '#e0924c', 1.3)
+      },
+      0,
+      1,
+    )
+  c.save()
+  c.scale(1, 1.49)
+  const coat =
+    'M-51 -21 C-60 -63 -25 -70 -44 -136 Q-47 -175 5 -181 C68 -183 39 -123 40 -80 Q26 -49 51 -24 Q18 -8 -51 -21Z'
+  path(c, coat, grad(c, -47, -60, 43, -89, '#6b3831', '#1e2534', '#151e29', '#2d3344'), dark, 4)
+  c.save()
+  c.clip(new Path2D(coat))
   for (let j = 0; j < 65; j++) {
     let x = r() * 79 - 39
     path(
@@ -251,6 +266,17 @@ function walker(c, t, a) {
       0.45 + r() * 2,
     )
   }
+  c.restore()
+  c.restore()
+  c.translate(0, -85)
+  path(
+    c,
+    'M-37 -158 L-22 -169 L-4 -142 L-9 -122Z M23 -169 L30 -149 L-4 -115 L-5 -142Z',
+    '#56504c',
+    dark,
+    1.5,
+  )
+  for (let j = 0; j < 5; j++) oval(c, -4, -111 + 26 * j, 2.6, 2.2, '#9c7952')
   group(
     c,
     0,
@@ -278,48 +304,97 @@ function walker(c, t, a) {
         let x = d * 17
         oval(c, x, -17, 11 + 3 * a, 7 + 5 * a, '#503838', dark, 2, 0.25 * d)
         oval(c, x, -17, 8 + 2 * a, 4 + 4 * a, '#f6c68b')
-        oval(c, x - 2, -17, 2.5, 3.1, dark)
+        let glance = 4 * S(3.96, 4.76, t) - 2
+        oval(c, x + glance, -16 + 1.9 * a, 2.5, 3.1, dark)
+        oval(c, x + glance - 0.8, -17.4 + 1.9 * a, 1.02, 0.94, '#ffdfb1')
+        path(c, 'M' + (x - 9) + ' -8 q8 ' + a * 8 + ' 17 1', null, '#794031', 1.37)
         path(c, 'M' + d * 8 + ' -34 q' + d * 12 + ' -8 ' + d * 22 + ' 6', null, dark, 2.8)
         path(c, 'M' + d * 29 + ' -6 q' + -d * 11 + ' 15 ' + -d * 10 + ' 26', null, '#9a5d38', 2.6)
       }
       path(c, 'M0 -26 Q5 -9 -3 -1 L4 1', null, '#6d4638', 3.5)
-      oval(c, 1, 24, 8 + 5 * a, 2 + 17 * a, '#171b25', '#904633', 3)
+      oval(
+        c,
+        1,
+        24,
+        8 + (5 + 1.5 * cos(t * 36)) * a,
+        2 + (17 + 2 * sin(t * 36)) * a,
+        '#171b25',
+        '#904633',
+        3,
+      )
       oval(c, -1, 25, 5 * a, 13 * a, '#271e25', '#171820', 1.4)
     },
     -0.14 + 0.07 * a + 0.035 * sin(t * 45) * a,
   )
   for (let d of [-1, 1]) {
-    let hx = d * (51 - a * 14),
-      hy = -50 - a * 159,
-      ex = d * (55 + a * 16),
-      ey = -83 - a * 48
-    let points = [
-      [d * 36, -150],
-      [ex, ey],
-      [hx, hy],
-    ]
-    poly(c, points, null, dark, 25, false)
-    poly(c, points, null, '#3f3431', 16, false)
-    line(c, ex, ey, hx, hy, cream, 11)
+    // Constant-length upper arms and forearms. The wrists travel outside
+    // the shoulders before the hands settle on the sides of the skull.
+    let b = d < 0 ? a : S(0.04, 0.98, a)
+    let upper = 0.6 + 0.39 * b + 0.17 * sin(pi * b),
+      lower = -0.24 + 3.86 * b
+    let sx = 34 * d,
+      sy = -154
+    let ex = sx + d * 51 * sin(upper),
+      ey = sy + 51 * cos(upper)
+    let hx = ex + d * 74 * sin(lower),
+      hy = ey + 74 * cos(lower)
+    line(c, sx, sy, ex, ey, dark, 30)
+    line(c, sx, sy, ex, ey, d < 0 ? '#573533' : '#30323a', 24)
+    line(c, sx - 5, sy, ex - 7, ey, '#965c47', 2.2)
+    line(c, ex, ey, hx, hy, dark, 22)
+    line(c, ex, ey, hx, hy, '#b27046', 16)
+    line(c, ex - 2, ey, hx - 3, hy, cream, 10)
+    line(c, ex, ey, ex * 0.85 + 0.15 * hx, ey * 0.85 + 0.15 * hy, '#292532', 22)
     group(
       c,
       hx,
       hy,
-      1,
+      d,
       () => {
-        oval(c, 0, 0, 8, 17, cream, dark, 2)
+        path(c, 'M-8 6 Q-15 -9 -9 -23 L7 -24 Q15 -12 9 3 Q3 8 -8 6Z', cream, dark, 2.35)
         for (let j = 0; j < 4; j++) {
-          let x = -6 + 4 * j
-          line(c, x, -6, x - 2 * d, -27 + j * 2, dark, 4.2)
-          line(c, x, -6, x - 2 * d, -26 + j * 2, cream, 2.7)
+          let x = -8 + j * 4.85,
+            L = [33, 40, 39, 32][j]
+          line(c, x, -17, x - 1, -L, dark, 6.4)
+          line(c, x, -16, x - 1, -L, j === 3 ? '#de915a' : chalk, 3.5)
+          line(c, x - 2, -L + 8, x + 0.5, -L + 8, '#a55e39', 1.1)
         }
+        path(c, 'M-8 -3 Q-23 -19 -13 -20 Q-9 -20 -3 -10', cream, dark, 1.7)
+        path(c, 'M-4 -7 Q2 -11 6 -8', null, '#9c633e', 1.4)
       },
-      (1 - a) * pi * d,
+      d * (pi - lower + 0.29 * b - 0.33 * (1 - S(0, 0.25, b))),
+      1,
     )
   }
 }
+function echo(c, X, Y, t) {
+  for (let j = 0; j < 4; j++) {
+    let age = t - 2.47 - 0.28 * j
+    if (age <= 0 || age > 1.72) continue
+    let size = 35 + age * 260,
+      fade = S(0, 0.13, age) * S(1.72, 0.16, age)
+    alpha(c, fade * 0.8, () => {
+      for (let h = 0; h < 5; h++) {
+        let pts = []
+        for (let i = 0; i <= 130; i++) {
+          let a = (TAU * i) / 130
+          let d = size + 7 * sin(a * 9 - 5 * t) + 4 * cos(a * 6 + 3 * t) + h * 2.85
+          pts.push([X + d * cos(a) + 14 * sin(3 * a), Y + d * 0.72 * sin(a) + 9 * cos(a * 5 + 0.07 * h)])
+        }
+        poly(
+          c,
+          pts,
+          null,
+          ['#3b2634', '#ffc260', '#d9421b', '#243b55', '#ffc177'][h],
+          h % 2 ? 1.6 : 2.8,
+          false,
+        )
+      }
+    })
+  }
+}
 export function draw(c, { x, y, t, q, k }) {
-  let a = S(2.36, 2.56, t) * S(5.49, 4.75, t),
+  let a = S(2.2, 2.55, t) * S(5.26, 4.45, t),
     shake = a * (1 - S(2.6, 3.8, t))
   group(
     c,
@@ -329,12 +404,13 @@ export function draw(c, { x, y, t, q, k }) {
     () => {
       c.translate(-500, -500)
       layer(c, '13fjord', fjord, -13 * (t + 0.5) + 5 * shake * sin(52 * t), 1190)
-      layer(c, '13bridge', bridge, -83 * (t + 0.5), 1800)
+      echo(c, 1156 - 138 * t, 342, t)
+      layer(c, '13bridge', bridge, -138 * (t + 0.5), 2000)
     },
     0.007 * shake * cos(41 * t),
   )
-  let X = 994 - 86 * t,
-    Y = 617
+  let X = 1140 - 138 * t,
+    Y = 637
   group(c, X + 2 * shake * cos(t * 55), Y, 1.06, () => walker(c, t, a), 0.07 * a)
   rider(c, x, y, k, q, {
     body: '#ffc67b',
@@ -345,11 +421,13 @@ export function draw(c, { x, y, t, q, k }) {
     metal: '#eeb165',
     ink: dark,
     eyeSize: 6,
+    nod: 0.08 * shake * sin(28 * t),
+    headShift: 0,
     pupil: 3,
     lw: 3.65,
     shadow: '#2c161d95',
     lookY: 1,
-    detail(z) {
+    wingHatch(z) {
       z.save()
       z.clip(new Path2D(wing))
       for (let i = 0; i < 11; i++)
@@ -362,7 +440,7 @@ export function draw(c, { x, y, t, q, k }) {
         )
       z.restore()
     },
-    face(z) {
+    pouchHatch(z) {
       z.save()
       z.clip(new Path2D(pouch))
       for (let i = 0; i < 18; i++)

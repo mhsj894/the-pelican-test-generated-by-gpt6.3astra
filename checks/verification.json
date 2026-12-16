@@ -25,7 +25,7 @@
   ],
   "format": {
     "duration": "137.000000",
-    "size": "487364342"
+    "size": "627516987"
   },
   "timestamps": {
     "count": 8220,
@@ -139,5 +139,5 @@
     }
   ],
   "decoded": true,
-  "sha256": "de4d9b3a4a3a7b0a3c8e173281a14c454324d25692d67d215f6ad356ee9a6331"
+  "sha256": "cea058fbec52eb79f07983358214c33526e7e0096d5a4ec6e66bb059a06262f1"
 }

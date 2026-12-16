@@ -254,12 +254,15 @@ function plaster(c) {
     let x = i * 99 + 25
     line(c, x, 793, x, 735, G, 2.4)
     lotus(c, x, 736, 1.29)
-    path(c, 'M' + (x + 25) + ' 750 q16 -16 35 -2 l11 -6 -1 14 -10 -5 q-16 12 -35 -1', G, I, 1)
-    oval(c, x + 31, 749, 2, 2, B)
   }
   for (let x of [20, 1095]) {
     line(c, x, 250, x, 659, B, 8)
     line(c, x + 5, 250, x + 5, 659, G, 3)
+  }
+  for (let j = 0; j < 25000; j++) {
+    const x = r() * 1130,
+      y = r() * 563 + 218
+    line(c, x, y, x + r() * 2, y + 0.6, j % 3 ? '#ffebbe34' : '#4b230927', r() * 1.1)
   }
   grain(c, 0.095)
 }
@@ -297,14 +300,109 @@ function cartouche(c, x, y) {
     for (let i = 0; i < 2; i++) line(c, 105 + i * 4, -25, 105 + i * 4, 25, I, 2)
   })
 }
+
+// A single continuous cloth silhouette, including the lappet behind the ear.
+// Keep crown, eye and collar in the same local frame throughout the pose.
+function pharaoh(z, h, t) {
+  const cloth =
+    'M-19 -248 Q-23 -275 6 -286 Q29 -298 52 -279 Q24 -278 14 -267 Q8 -250 14 -223 L-22 -217 Q-16 -232 -19 -248Z'
+  path(z, cloth, grad(z, -20, -272, 15, -233, '#0d304b', '#126384', '#142b4d'), I, 2.1)
+  z.save()
+  z.clip(new Path2D(cloth))
+  for (let j = 0; j < 16; j++) {
+    let x = -26 + 4 * j
+    path(
+      z,
+      'M' + x + ' -293 q-9 24 -4 43 t-2 40',
+      null,
+      j % 3 ? '#62b5b0' : '#f5be47',
+      j % 3 ? 1.35 : 1.9,
+    )
+  }
+  path(z, 'M-24 -252 Q-1 -270 15 -267 L13 -261 Q-2 -261 -21 -246Z', '#05193972')
+  z.restore()
+  path(
+    z,
+    'M-19 -262 Q1 -282 46 -280 L42 -285 Q1 -291 -18 -270Z',
+    grad(z, -18, -262, 45, -288, '#ba6a20', '#ffdf76', '#cf8724'),
+    I,
+    1.45,
+  )
+  for (let j = 0; j < 8; j++) oval(z, -14 + j * 4.1, -268 - j * 2.85 + j * j * 0.111, 1.05, 1.1, B)
+  oval(z, 15, -292, 15.1, 15.1, G, I, 1.55)
+  oval(z, 15, -292, 12.4, 12.4, grad(z, 8, -304, 18, -284, '#ef8338', '#9b2c1a'), B, 1.2)
+  oval(z, 11, -297, 5.1, 1.8, '#fbc673a1', null, 1, -0.49)
+  path(z, 'M14 -273 Q30 -282 44 -272 Q30 -276 14 -270Z', I)
+  path(z, 'M12 -258 Q32 -277 45 -262 Q35 -249 21 -258 L12 -257Z', '#fff5d9', I, 1.95)
+  oval(z, 33 + 1.8 * (1 - h), -262, 4.6, 4.8, I)
+  oval(z, 34, -264, 1.16, 1.16, '#ffe599')
+  path(z, 'M27 -255 l-6 9 M36 -255 q-1 9 -5 8 q-3 -1 -1 -3', null, I, 1.85)
+  path(z, 'M-27 -226 Q-4 -218 23 -227 Q20 -191 1 -193 Q-22 -193 -27 -226Z', B, I, 1.75)
+  for (let j = 0; j < 5; j++) {
+    let Y = -222 + j * 3.9,
+      a = 24 - j * 2.3
+    path(
+      z,
+      'M' + (-2 - a) + ' ' + Y + ' q' + a + ' ' + (9 + j * 1.8) + ' ' + a * 2 + ' 0',
+      null,
+      [G, T, P, A, G][j],
+      2.7,
+    )
+  }
+  for (let i = -5; i <= 5; i++) {
+    let u = i * 0.191
+    oval(z, -2 + 22 * sin(u), -216 + 11 * cos(u), 1.26, 1.49, G, I, 0.52)
+  }
+  group(
+    z,
+    -2,
+    -196,
+    1,
+    () => {
+      oval(z, 0, 0, 5, 6, G, I, 1)
+      oval(z, 0, 0, 2.8, 3.8, T, I, 0.8)
+    },
+    0.1 * sin(5 * t),
+  )
+}
+function ibisFish(c, x, y, t) {
+  group(
+    c,
+    x,
+    y,
+    1,
+    () => {
+      path(c, 'M-18 0 Q-5 -14 18 0 Q0 14 -18 0Z', G, I, 1.25)
+      path(c, 'M13 0 L25 -7 L24 7Z', G, I, 1.2)
+      oval(c, -12, -1, 1.8, 1.8, B)
+      for (let j = -7; j <= 7; j += 4) path(c, 'M' + j + ' -4q4 4 0 8', null, A, 0.84)
+    },
+    0.095 * sin(t * 6 + x / 18),
+  )
+}
+export const egyptPhase = (t) => t + 0.12 * sin(pi * (t - 2)) * S(1.4, 2.16, t) * S(4.25, 3.55, t)
 export function draw(c, { t, x, y, k }) {
-  // Ease into a profile pose, hold it for a complete two-beat pair, return to phase.
-  let h = S(1.56, 2.28, t) * S(4.44, 3.72, t)
-  let q = t + (t < 3 ? (2.19 - t) * h : -2 + (4.19 - t) * h),
-    dx = -60 - (q - 2.19) * 10
+  const h = S(1.4, 2.16, t) * S(4.25, 3.55, t)
+  // The portrait holds an expression, not the clock. The crank always moves forward.
+  const q = egyptPhase(t),
+    dx = -12 - 16 * t
   layer(c, '02-wall', plaster, dx, 1130)
-  cartouche(c, 560 + dx, 325)
-  rider(c, (500 + (x - 500) * 0.8) * (1 - h) + (560 + dx) * h, y, k, q, {
+  cartouche(c, 560 + dx, 322)
+  for (let j = 0; j < 14; j++) ibisFish(c, j * 99 + 76 + dx - 13 * t, 752 + 4 * sin(j + t * 3), t)
+  // The two offering trays send a tiny procession of incense curls to the sun.
+  for (let i of [-1, 1]) {
+    let X = (i === -1 ? 302 : 824) + dx
+    for (let j = 0; j < 3; j++) {
+      let pts = []
+      for (let a = 0; a <= 22; a++) {
+        let r = a / 22
+        pts.push([X + j * 3 - 3 + r * 16 * sin(3.1 * t - r * 9 + j * 0.51) + i * 5 * r, 439 - 92 * r])
+      }
+      poly(c, pts, null, grad(c, 0, 439, 0, 347, '#fff3ca98', '#fff7d900'), 1.7, false)
+    }
+  }
+  const X = 500 + (x - 500) * (0.72 - 0.33 * h) - 30 * S(3.05, 4.33, t) * S(6, 5.38, t)
+  rider(c, X, y, k, q, {
     body: P,
     shade: '#d6bf83',
     ink: I,
@@ -313,34 +411,36 @@ export function draw(c, { t, x, y, k }) {
     sac: A,
     metal: G,
     spokes: 8,
-    lw: 2.9,
-    nod: -0.24 * h,
+    lw: 2.65,
+    eyeStyle: false,
+    headShift: 0,
+    simple: true,
     face(z) {
-      path(z, 'M-26 -256 Q-21 -307 37 -284 L49 -276L22 -269L8 -233L-31 -211Z', B, I, 2.3)
-      for (let j = 0; j < 8; j++)
-        line(z, -23 + j * 5.8, -262, -26 + j * 4.9, -219 - j * 2.3, j % 2 ? T : G, 2)
-      path(z, 'M-26 -263 Q-7 -278 45 -277 L44 -285 Q-12 -288 -25 -271Z', G, I, 1.5)
-      oval(z, 21, -293, 16, 16, A, I, 2.1)
-      oval(z, 21, -293, 13, 13, null, G, 1.6)
-      path(z, 'M12 -261Q29 -268 37 -268Q46 -268 50 -261 Q41 -250 30 -255Z', P, I, 2.7)
-      oval(z, 37, -261, 5, 5, I)
-      oval(z, 38, -262, 1.15, 1.15, G)
-      path(z, 'M30 -254L19 -245 M44 -256L31 -246 Q26 -241 31 -241', null, I, 2.8)
+      pharaoh(z, h, t)
+      path(z, 'M52 -263Q79 -262 137 -243', null, '#fff1ac', 1.3)
     },
-    plumage(z) {
-      collar(z, 6, -232, 0.85)
+    pouchHatch(z) {
+      for (let j = 0; j < 6; j++)
+        path(
+          z,
+          'M' + (52 + j * 5) + ' -243 q17 41 ' + (56 + j * 4) + ' ' + (39 - j * 2.8),
+          null,
+          j % 2 ? I : G,
+          1,
+        )
     },
-    detail(z) {
-      for (let j = 0; j < 8; j++)
+    wingHatch(z) {
+      for (let j = 0; j < 9; j++)
         group(
           z,
-          -87 + j * 8,
-          -172 + j * 0.8,
+          -86 + j * 8,
+          -173 + j * 0.8,
           0.82,
           () => path(z, 'M0 0L25 -9Q35 -12 29 1L3 8Z', [L, G, B, T][j % 4], I, 1.7),
           0.24,
         )
       path(z, 'M-18 -174 Q9 -146 44 -156 L45 -145Q0 -139 -18 -174', L, I, 1.6)
+      for (let j = 0; j < 10; j++) oval(z, -9 + 5 * j, -159 + 7 * sin(j * 0.24), 1.2, 1.2, G)
     },
     wheel(z, m) {
       for (let j = 0; j < 8; j++)
@@ -351,6 +451,7 @@ export function draw(c, { t, x, y, k }) {
           1,
           () => {
             path(z, 'M6 0L40 -4L47 0L40 4Z', j % 2 ? L : G, I, 1.3)
+            oval(z, 40, 0, 1.5, 1.5, j % 2 ? G : A)
           },
           m.wheel + (j * pi) / 4,
         )
@@ -358,5 +459,25 @@ export function draw(c, { t, x, y, k }) {
     },
   })
   layer(c, '02-wear', wear, dx, 1130)
-  vignette(c, 0.16)
+  const sun = 184 + 112 * t
+  rect(
+    c,
+    0,
+    218,
+    1000,
+    564,
+    grad(c, sun - 300, 221, sun + 200, 431, '#fff3a700', '#ffe49c0b', '#fff5b42a', '#ffe59f00'),
+  )
+  // A ceremonial band of rays follows the sun disk while the pedals still turn.
+  alpha(c, h * 0.66, () => {
+    let cx = X + 15 * k,
+      cy = y + (-292 - 2.3 * cos(q * TAU * 2)) * k
+    for (let j = -6; j <= 6; j++) {
+      let r = 21 + (j % 2 ? 6 : 3) + 3 * sin(4 * t + j * 0.42),
+        a = j * 0.2
+      line(c, cx + sin(a) * 17, cy - cos(a) * 17, cx + sin(a) * r, cy - cos(a) * r, '#9f490e', 1.15)
+      oval(c, cx + sin(a) * r, cy - cos(a) * r, 1.5, 1.5, '#ffdf62', I, 0.49)
+    }
+  })
+  vignette(c, 0.22)
 }

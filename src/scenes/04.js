@@ -122,30 +122,62 @@ function backdrop(c) {
     let p = Array.from({ length: 300 }, (_, j) => [j * 6, 662 + i * 2.9 + sin(j * 0.13) * 2])
     ink(c, p, i === 0 ? 1.6 : 0.7, grey, i, 0.6)
   }
-  for (let j = 0; j < 10; j++)
-    peony(c, 15 + j * 172, 751 + 36 * sin(j * 1.2), 0.66 + 0.21 * cos(j * 3.1), j + 71)
-}
-function ribbon(c, t, length, flow, drop, seed, depth) {
-  let a = [],
-    b = [],
-    fold = [],
-    C = []
-  for (let j = 0; j <= 87; j++) {
-    let u = j / 87,
-      p = u * 8 + t * 3.4 + seed,
-      X = -8 - u * length + u * 10 * sin(p),
-      Y = -221 + sin(u * 6) * 22 + u * (drop + (58 + 63 * flow) * cos(p)),
-      w = (6 + 11 * sin(u * pi)) * (0.87 + flow * 0.45) * cos(p * 0.6)
-    a.push([X, Y - w])
-    b.push([X, Y + w])
-    fold.push([X, Y - w * 0.65])
-    C.push([X, Y + w * 0.65])
+  for (let j = 0; j < 13; j++) {
+    let x = j * 142 + 33,
+      y = 767 + 26 * sin(j * 7)
+    group(c, x, y, 1, () => {
+      path(
+        c,
+        'M-133 -4Q-34 -93 63 -35Q111 -13 131 -65Q154 -95 186 -82Q135 -83 140 -34Q137 11 49 -26Q-57 -77 -133 -4Z',
+        P,
+        grey,
+        1,
+      )
+      for (let i = 0; i < 8; i++)
+        group(
+          c,
+          -64 + i * 19,
+          -40 + 13 * cos(i),
+          0.6 + 0.34 * cos(i * 5),
+          () => {
+            path(c, 'M0 0 Q6 -28 38 -32 Q27 -29 20 -8 Q10 -1 0 0', silk, black, 1.46)
+            path(c, 'M1 -1 Q17 -25 33 -30 M11 -11L12 -20 M13 -14L23 -19', null, black, 0.77)
+          },
+          -0.93 + 0.3 * i + 0.22 * sin(5 * j + i),
+        )
+    })
+    peony(c, x, y, 0.63 + 0.18 * cos(j * 3.1), j + 71)
   }
-  poly(c, [...a, ...b.slice().reverse()], P, black, depth)
-  poly(c, fold, null, grey, 0.8, false)
-  poly(c, C, null, grey, 0.77, false)
 }
-function crane(c, x, y, k, q) {
+
+// The two hems follow the twisted section of a silk strip. Vary the profile
+// along its normal, so the ribbon keeps its width even in the steep folds.
+function ribbon(c, t, length, flow, drop, seed, depth) {
+  let pts = []
+  for (let i = 0; i <= 141; i++) {
+    let u = i / 141,
+      p = u * 7.3 - 4.1 * t + seed
+    pts.push([
+      -3 - u * length + u * 10 * sin(p),
+      -221 + 12 * sin(5 * u) + u * (drop + (32 + 46 * flow) * cos(p)),
+    ])
+  }
+  let strands = [[], [], [], [], []]
+  for (let j = 0; j < pts.length; j++) {
+    let u = j / 141,
+      d = pts[j - 1] || pts[j],
+      e = pts[j + 1] || pts[j],
+      a = Math.atan2(e[1] - d[1], e[0] - d[0])
+    let w = (4.8 + 10.8 * sin(pi * u)) * (0.95 + 0.32 * flow) * cos(u * 11.7 - 3.2 * t + seed)
+    for (let i = 0; i < 5; i++) {
+      let k = [-1, -0.76, -0.53, 0.7, 1][i]
+      strands[i].push([pts[j][0] + w * k * sin(a), pts[j][1] - w * k * cos(a)])
+    }
+  }
+  poly(c, [...strands[0], ...strands[4].slice().reverse()], P, black, depth)
+  for (let j of [1, 2, 3]) poly(c, strands[j], null, grey, j === 2 ? 0.36 : 0.79, false)
+}
+function crane(c, x, y, k, q, turn) {
   group(
     c,
     x,
@@ -154,29 +186,112 @@ function crane(c, x, y, k, q) {
     () => {
       path(
         c,
-        'M-138 -7 L-25 -3 Q-2 -19 27 -8 Q68 -5 87 -27 Q101 -35 112 -19 L146 -8 L107 -16 Q94 -21 75 -9 Q26 21 -25 3Z',
+        'M-130 -7Q-95 -7 -34 -2L-16 -8Q-2 -20 22 -10 Q45 -2 62 -11 Q69 -17 78 -26L85 -23 Q68 6 12 9 Q-6 9 -23 1 L-130 -3 Z',
         P,
         black,
-        1.7,
+        1.42,
       )
-      oval(c, 102, -23, 2, 2, black)
-      path(c, 'M-73 -2Q-22 -4 -29 0 M-62 0 L-130 -2 M104 -16 Q69 -15 65 0', null, black, 1.4)
-      path(c, 'M-46 -3 Q-36 -21 -18 -20 Q10 -16 20 -10 Q-24 -4 -46 -3', P, black, 1.1)
-      for (let i = 0; i < 10; i++)
+      path(
+        c,
+        'M-77 -4L-115 -5 M-23 -2 Q-36 -20 -61 -17Q-50 -11 -47 0 M-33 -3Q-84 6 -117 -18Q-102 9 -28 6 M-20 5Q-90 20 -108 8Q-71 29 -16 7',
+        P,
+        black,
+        1.07,
+      )
+      group(
+        c,
+        80,
+        -22,
+        1,
+        () => {
+          path(c, 'M-7 3 Q9 -13 21 -9 Q32 -6 36 1 L69 10 L33 6 Q18 12 8 3 L-4 5', P, black, 1.66)
+          path(c, 'M0 -3 Q22 -17 30 0 Q7 -10 3 5', black)
+          oval(c, 22, 1, 2.4, 2.4, black)
+          line(c, 30, 2, 66, 9, black, 1)
+        },
+        turn * 0.52,
+      )
+      group(
+        c,
+        -4,
+        0,
+        1,
+        () => {
+          for (let j = 0; j < 11; j++) {
+            let X = -54 - j * 6,
+              Y = -93 + j * 6.8
+            path(
+              c,
+              'M11 -3 Q-36 -23 ' + X + ' ' + Y + ' Q' + (X - 7) + ' ' + (Y + 22) + ' -22 -4 L-3 5Z',
+              P,
+              black,
+              1.38,
+            )
+            path(c, 'M-14 -10 Q-38 -23 ' + (X + 5) + ' ' + (Y + 9), null, grey, 0.72)
+          }
+          path(c, 'M15 4Q36 -21 11 -50Q-31 -53 -53 -91Q-58 -43 -14 -6L0 3', P, black, 1.31)
+          for (let i = 0; i < 12; i++)
+            path(
+              c,
+              'M' +
+                (-25 + i * 2) +
+                ' ' +
+                (-56 + i * 3) +
+                ' q-3 8 11 13 q-5 -3 -2 -9 Q' +
+                (3 + i) +
+                ' ' +
+                (-39 + i * 3) +
+                ' ' +
+                (8 + i) +
+                ' ' +
+                (-43 + i * 3),
+              null,
+              black,
+              0.7,
+            )
+        },
+        0.05 * sin(q),
+        0.67 + 0.32 * sin(q),
+      )
+    },
+    -0.085,
+  )
+}
+function butterfly(c, t, x, y) {
+  let arrive = S(0.88, 2.54, t),
+    away = S(3.6, 5.19, t),
+    u = 1 - arrive
+  let dx = x + 0.95 * 152 + u * 473 - away * 231
+  let dy =
+    y +
+    0.95 * (-247 - 2.3 * cos(t * 2 * TAU)) +
+    u * (-110 + 27 * sin(t * 8)) -
+    away * (231 + 21 * cos(t * 6))
+  group(
+    c,
+    dx,
+    dy,
+    0.92,
+    () => {
+      const flap = 0.56 + 0.36 * cos(t * 23) + 0.14 * (1 - arrive + away)
+      for (let d of [-1, 1])
         group(
           c,
+          0,
           -5,
-          -5,
-          0.8,
-          () =>
-            path(c, 'M-3 6 Q-81 -22 -52 -112 Q-48 -80 5 -67 Q35 -33 35 -9 Q15 -2 -3 6Z', P, black, 1.15),
-          i * 0.122 - 0.8,
-          0.72 + 0.32 * sin(q) + i * 0.028,
+          d * (flap + 0.15),
+          () => {
+            path(c, 'M0 1 Q-2 -26 16 -24Q22 -13 8 -7Q25 3 12 5Q6 4 0 1', P, black, 1.24)
+            oval(c, 11, -15, 2.6, 3.7, null, black, 1.14, 0.3)
+            path(c, 'M1 0L16 -23 M0 0L14 2', null, grey, 0.76)
+          },
+          0.28 * d,
+          0.89,
         )
-      for (let i = 0; i < 4; i++)
-        path(c, 'M-26 0 Q-86 11 -109 ' + (35 + i * 5) + ' Q-42 8 -6 6', P, black, 1.2)
+      oval(c, 0, -5, 1.62, 5.8, black)
+      path(c, 'M0 -8Q-6 -16 -3 -17 M0 -8Q3 -16 4 -16', null, black, 0.8)
     },
-    -0.12,
+    -0.03,
   )
 }
 export function draw(c, { x, y, t, q, k }) {
@@ -184,8 +299,8 @@ export function draw(c, { x, y, t, q, k }) {
   let flow = S(1.32, 2.45, t) * S(5.3, 4.4, t)
   layer(c, '04-flowers', backdrop, -(t + 0.52) * 91, 1650)
   alpha(c, 0.84, () => {
-    crane(c, 128 + t * 36, 363 - 0.6 * t + 11 * sin(t * 2), 0.68, t * 4)
-    crane(c, 642 + t * 46, 376 - 6 * t + 10 * sin(t * 2 + 0.7), 0.76, t * 3.8 + 1)
+    crane(c, 113 + t * 31, 334 + 13 * sin(t * 2), 0.56, t * 4, flow)
+    crane(c, 692 + t * 43, 342 - 5 * t + 11 * sin(t * 1.8 + 0.7), 0.68, t * 3.8 + 1, flow)
   })
   rider(c, x, y, k, q, {
     ink: black,
@@ -196,10 +311,22 @@ export function draw(c, { x, y, t, q, k }) {
     bike: P,
     sac: P,
     spokes: 22,
-    lw: 1.87,
+    lw: 1.86,
+    headShift: 0,
+    eyeStyle: false,
+    bodyHatch(z) {
+      for (let j = 0; j < 9; j++) path(z, 'M' + (-7 + j * 3) + ' -245q4 9 3 19', null, grey, 0.54)
+      for (let j = 0; j < 13; j++) path(z, 'M' + (-104 + j * 6) + ' -193q19 8 27 2', null, grey, 0.67)
+    },
+    wingHatch(z) {
+      for (let j = 0; j < 4; j++)
+        group(z, -48 + j * 15, -180 + 6 * j, 0.8, () =>
+          path(z, 'M-2 2 q7 -14 17 -3 q-16 0 -13 4 q10 -6 19 -2 q-12 4 -18 3', null, black, 1),
+        )
+    },
     behind(z, m) {
-      ribbon(z, t, 326 + 128 * flow, flow, -41, 2, 1.87)
-      ribbon(z, t + 0.77, 204 + 168 * flow, 0.5 + flow * 0.6, 88, 5, 1.45)
+      ribbon(z, t, 296 + 161 * flow, flow, -51, 2, 1.67)
+      ribbon(z, t + 0.77, 204 + 168 * flow, 0.5 + flow * 0.6, 73, 5, 1.45)
       for (let j = 0; j < 8; j++)
         group(
           z,
@@ -214,6 +341,20 @@ export function draw(c, { x, y, t, q, k }) {
         )
     },
     face(z) {
+      let look = S(1.96, 2.46, t) * S(4.35, 3.65, t)
+      group(
+        z,
+        33,
+        -260,
+        1,
+        () => {
+          path(z, 'M-15 -5Q3 -18 16 -4 M-13 1Q-4 -10 14 -3Q1 10 -13 1Z', P, black, 1.57)
+          oval(z, 2 + 2.5 * look, -1 - 0.6 * look, 3.7, 3.95, black)
+          oval(z, 3 + 2.5 * look, -3 - 0.6 * look, 1.2, 1.2, P)
+        },
+        -0.09 * look,
+        1 - 0.78 * S(3.27, 3.36, t) * S(3.47, 3.36, t),
+      )
       for (let j = 0; j < 5; j++)
         group(
           z,
@@ -227,7 +368,7 @@ export function draw(c, { x, y, t, q, k }) {
         )
       path(
         z,
-        'M-3 -268 Q20 -269 22 -252 Q17 -243 3 -247 M4 -263 Q15 -252 7 -250 M-2 -261 Q0 -240 13 -238',
+        'M5 -265 Q16 -262 16 -252 Q13 -246 4 -249 M7 -261 Q13 -254 9 -252 M1 -257 Q3 -244 13 -242',
         null,
         black,
         1.05,
@@ -240,12 +381,6 @@ export function draw(c, { x, y, t, q, k }) {
         )
       for (let j = 0; j < 9; j++) oval(z, -6 + 4.6 * j, -210 - 3 * sin(j * 0.7), 2, 2, P, black, 0.7)
       oval(z, -4, -222, 6, 6, P, black, 1.3)
-    },
-    detail(z) {
-      for (let j = 0; j < 5; j++)
-        group(z, -48 + j * 15, -180 + 6 * j, 0.8, () =>
-          path(z, 'M-2 2 q7 -14 17 -3 q-16 0 -13 4 q10 -6 19 -2 q-12 4 -18 3', null, black, 1),
-        )
     },
     wheel(z, m) {
       group(
@@ -268,9 +403,10 @@ export function draw(c, { x, y, t, q, k }) {
       )
     },
   })
+
   let r = rand(407)
   for (let i = 0; i < 42; i++) {
-    let X = ((2100 + r() * 1450 - 130 * t - 270 * flow) % 1400) - 200,
+    let X = ((2100 + r() * 1450 - 130 * t - 228 * S(1.44, 3.84, t)) % 1400) - 200,
       Y = 280 + r() * 485 + 47 * sin(t * 2 + i)
     let size = 0.48 + 0.71 * r(),
       a = S(30, 65, Math.hypot(X - x - 31, Y - y + 249))
@@ -288,5 +424,6 @@ export function draw(c, { x, y, t, q, k }) {
       ),
     )
   }
+  butterfly(c, t, x, y)
   vignette(c, 0.1)
 }

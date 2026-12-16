@@ -1,0 +1,208 @@
+{
+  "width": 320,
+  "height": 180,
+  "nearStillMAD": 0.13,
+  "minimumSteps": 12,
+  "lowMotion": [
+    {
+      "start": 126.75,
+      "end": 127.95,
+      "seconds": 1.2
+    },
+    {
+      "start": 132.35,
+      "end": 133.98333333333332,
+      "seconds": 1.6333333333333333
+    },
+    {
+      "start": 134,
+      "end": 135.1,
+      "seconds": 1.1
+    },
+    {
+      "start": 135.86666666666667,
+      "end": 136.98333333333332,
+      "seconds": 1.1166666666666667
+    }
+  ],
+  "blank": [],
+  "scenes": [
+    {
+      "id": 0,
+      "frames": 300,
+      "maxQuietSteps": 2,
+      "minMAD": 0.07418402777777777,
+      "maxMAD": 9.772447916666666,
+      "largestChangeAt": 4.783333333333333
+    },
+    {
+      "id": 1,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 0.7805208333333333,
+      "maxMAD": 8.901736111111111,
+      "largestChangeAt": 10.816666666666666
+    },
+    {
+      "id": 2,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 1.6688541666666667,
+      "maxMAD": 14.285659722222222,
+      "largestChangeAt": 16.983333333333334
+    },
+    {
+      "id": 3,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 7.151440972222222,
+      "maxMAD": 21.976857638888887,
+      "largestChangeAt": 17.3
+    },
+    {
+      "id": 4,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 4.359895833333334,
+      "maxMAD": 15.28888888888889,
+      "largestChangeAt": 23
+    },
+    {
+      "id": 5,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 1.358732638888889,
+      "maxMAD": 22.060208333333332,
+      "largestChangeAt": 29.916666666666668
+    },
+    {
+      "id": 6,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 5.338715277777778,
+      "maxMAD": 13.967447916666666,
+      "largestChangeAt": 40.81666666666667
+    },
+    {
+      "id": 7,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 1.7949305555555555,
+      "maxMAD": 14.08734375,
+      "largestChangeAt": 41.18333333333333
+    },
+    {
+      "id": 8,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 1.2055902777777778,
+      "maxMAD": 13.391423611111112,
+      "largestChangeAt": 47.18333333333333
+    },
+    {
+      "id": 9,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 0.89953125,
+      "maxMAD": 11.383350694444445,
+      "largestChangeAt": 53.18333333333333
+    },
+    {
+      "id": 10,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 0.6468923611111111,
+      "maxMAD": 12.579184027777778,
+      "largestChangeAt": 59.233333333333334
+    },
+    {
+      "id": 11,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 3.0096701388888887,
+      "maxMAD": 10.906875,
+      "largestChangeAt": 65.16666666666667
+    },
+    {
+      "id": 12,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 2.602482638888889,
+      "maxMAD": 11.914739583333333,
+      "largestChangeAt": 71.23333333333333
+    },
+    {
+      "id": 13,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 5.533940972222222,
+      "maxMAD": 13.019201388888888,
+      "largestChangeAt": 77.2
+    },
+    {
+      "id": 14,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 3.7364409722222223,
+      "maxMAD": 13.602465277777778,
+      "largestChangeAt": 83.16666666666667
+    },
+    {
+      "id": 15,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 1.1147569444444445,
+      "maxMAD": 11.475972222222222,
+      "largestChangeAt": 94.91666666666667
+    },
+    {
+      "id": 16,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 4.939548611111111,
+      "maxMAD": 15.218940972222223,
+      "largestChangeAt": 100.75
+    },
+    {
+      "id": 17,
+      "frames": 360,
+      "maxQuietSteps": 7,
+      "minMAD": 0.02454861111111111,
+      "maxMAD": 30.18845486111111,
+      "largestChangeAt": 104.5
+    },
+    {
+      "id": 18,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 2.047204861111111,
+      "maxMAD": 11.130329861111111,
+      "largestChangeAt": 107.13333333333334
+    },
+    {
+      "id": 19,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 0.48225694444444445,
+      "maxMAD": 15.496822916666666,
+      "largestChangeAt": 118.75
+    },
+    {
+      "id": 20,
+      "frames": 360,
+      "maxQuietSteps": 0,
+      "minMAD": 0.9080381944444444,
+      "maxMAD": 8.988923611111112,
+      "largestChangeAt": 119.33333333333333
+    },
+    {
+      "id": 21,
+      "frames": 720,
+      "maxQuietSteps": 98,
+      "minMAD": 0,
+      "maxMAD": 96.99585069444444,
+      "largestChangeAt": 130
+    }
+  ],
+  "frames": 8220
+}

@@ -20,6 +20,7 @@ import {
   vignette,
 } from '../kit/index.js'
 import { rider, wing, neck, pouch } from '../rig/bird.js'
+import { stencil } from '../rig/light.js'
 const deep = '#0a1f36',
   yellow = '#ffcf36',
   light = '#fff79a',
@@ -40,6 +41,12 @@ function dab(c, x, y, a, w, h, col) {
   c.quadraticCurveTo(x + h * v * 0.74, y - h * u * 0.74, x - L * u, y - L * v)
   c.fillStyle = col
   c.fill()
+}
+function halo(c, x, y, R, color, opacity = 1) {
+  const glow = c.createRadialGradient(x, y, 0, x, y, R)
+  glow.addColorStop(0, color)
+  glow.addColorStop(1, '#ffbc2d00')
+  alpha(c, opacity, () => rect(c, x - R, y - R, 2 * R, 2 * R, glow))
 }
 function star(c, x, y, R, r, moon = false) {
   for (let j = 0; j < 7; j++) {
@@ -106,8 +113,8 @@ function firmament(c) {
     [136, 298, 18],
     [244, 264, 34],
     [452, 244, 26],
-    [551, 305, 19],
-    [770, 260, 25],
+    [579, 249, 14],
+    [768, 250, 16],
     [1016, 378, 20],
     [222, 420, 12],
     [482, 440, 15],
@@ -210,6 +217,7 @@ function cypress(c, x, y, k, r) {
   })
 }
 function landscape(c) {
+  const tiles = rand(824)
   let r = rand(193)
   for (let j = 0; j < 3; j++) {
     let horizon = (x) =>
@@ -231,6 +239,8 @@ function landscape(c) {
       )
     }
   }
+  const mist = grad(c, 0, 382, 0, 525, '#acdbff00', '#81c6ea48', '#668db34d')
+  rect(c, 0, 382, 1200, 143, mist)
   for (let i = 0; i < 39; i++) cypress(c, 1200 * r(), 554 + r() * 35, 0.11 + r() * 0.15, r)
   function house(x, y, k, steeple = false) {
     group(
@@ -276,16 +286,62 @@ function landscape(c) {
           deep,
           3,
         )
+        for (let j = 0; j < (steeple ? 15 : 5); j++) {
+          let u = (j + 0.3) / (steeple ? 15 : 5)
+          line(c, -9 + 25 * u, Y + (-h - Y) * u, 20 + 19 * u, Y + 18 + (-h - Y - 18) * u, '#6384a7', 0.74)
+          for (let v = 0; v < 6; v++)
+            dab(
+              c,
+              -10 + (tiles() - 0.5) * 42 * u,
+              Y + (-h - Y) * u,
+              1.42,
+              4 + tiles() * 6,
+              0.8,
+              hue(tiles, brush),
+            )
+        }
+        line(c, -9, Y, 18, Y + 17, '#ffd478', 1.3)
+        line(c, 18, Y + 17, 37, -h, '#ffc255', 1.3)
         if (steeple) {
           line(c, -9, Y - 24, -9, Y, deep, 3)
           line(c, -17, Y - 17, -1, Y - 17, deep, 3)
+          rect(c, -28, -120, 61, 6, navy)
+          rect(c, -29, -118, 62, 1, '#ffdc8e')
+          oval(c, -7, -96, 14, 14, '#edbc4c', deep, 2)
+          oval(c, -7, -96, 11, 11, '#ffe8a1', '#835b30', 0.8)
+          for (let i = 0; i < 12; i++)
+            oval(c, -7 + 9 * cos((TAU * i) / 12), -96 + 9 * sin((TAU * i) / 12), 0.76, 0.93, deep)
+          line(c, -7, -96, -11, -103, deep, 1.55)
+          line(c, -7, -96, -1, -98, deep, 1.55)
+          halo(c, -7, -96, 27, '#ffc45052')
+          for (let d of [-1, 1]) {
+            group(c, d * 12, -56, 1, () => {
+              path(
+                c,
+                'M-7 12V-7 Q-7 -14 0 -18 Q7 -14 7 -7V12Z',
+                grad(c, 0, -15, 0, 12, '#f38514', '#ffda44', '#fffba9'),
+                deep,
+                2,
+              )
+              line(c, 0, -15, 0, 11, deep, 1)
+              line(c, -7, 1, 7, 1, deep, 1)
+              halo(c, 0, -2, 20, '#ffbd4359')
+            })
+          }
         }
-        for (let j = 0; j < (steeple ? 3 : 1); j++)
+        for (let j = 0; j < (steeple ? 0 : 1); j++)
           for (let i = -1; i < 2; i++) {
             let x = i * 16 + 1,
               y = -23 - 36 * j
-            rect(c, x - 4, y, 8, 13, r() > 0.25 ? yellow : deep, deep, 2)
-            line(c, x, y, x, y + 12, light, 1.7)
+            let lit = r() > 0.4
+            rect(c, x - 5, y - 2, 10, 16, '#102739', deep, 1.3)
+            if (lit) {
+              rect(c, x - 3.75, y, 7.5, 12, grad(c, x, y, x, y + 12, '#f69b16', '#fff48c'))
+              line(c, x, y, x, y + 12, '#9b5f24', 1)
+              line(c, x - 4, y + 5, x + 4, y + 5, '#7f4e2f', 1)
+              halo(c, x, y + 6, 20, '#ffbf3f78')
+            }
+            line(c, x - 5, y + 14, x + 5, y + 14, '#e2d198', 0.86)
           }
       },
       r() * 0.09 - 0.045,
@@ -293,8 +349,9 @@ function landscape(c) {
   }
   for (let j = 0; j < 3; j++) {
     for (let i = 0; i < 19; i++) house(i * 72 + r() * 46, 560 + 23 * j + r() * 16, 0.6 + r() * 0.51)
-    if (j === 0) house(806, 582, 1.04, true)
+    if (j === 0) house(868, 582, 1.04, true)
   }
+  rect(c, 0, 378, 1200, 280, grad(c, 0, 378, 0, 646, '#00143e00', '#001c4539', '#09133391'))
   cypress(c, 199, 655, 0.94, r)
   cypress(c, 1050, 655, 0.5, r)
   cypress(c, 95, 667, 0.48, r)
@@ -317,6 +374,59 @@ function road(c) {
     }
   }
 }
+function verge(c) {
+  // Irises catch the low, warm light along the near bank.
+  let r = rand(103)
+  for (let i = 0; i < 44; i++) {
+    let x = r() * 2020,
+      y = 782 + 15 * r()
+    const height = 24 + 51 * r()
+    for (let h = 0; h < 21; h++) {
+      let dx = r() * 49 - 20,
+        u = height * (0.5 + r() * 0.55)
+      path(
+        c,
+        'M' +
+          x +
+          ' ' +
+          y +
+          ' q' +
+          dx * 0.27 +
+          ' ' +
+          -u * 0.5 +
+          ' ' +
+          dx +
+          ' ' +
+          -u +
+          ' q' +
+          -dx * 0.55 +
+          ' 9 ' +
+          (-dx + 4) +
+          ' ' +
+          u,
+        hue(r, ['#103530', '#122c39', '#284f46', '#203941', '#447464']),
+      )
+      if (h % 3 === 0) line(c, x, y, x + dx, y - u, '#a2bd6a', 0.85)
+    }
+    if (i % 3 !== 0)
+      group(c, x, y - height, 1, () => {
+        for (let j = 0; j < 23; j++) {
+          let a = r() * TAU,
+            rad = r() * 13
+          dab(
+            c,
+            cos(a) * rad,
+            sin(a) * rad,
+            a + 0.2,
+            r() * 16 + 7,
+            4,
+            hue(r, ['#173d9c', '#6385da', '#739ddd', '#3d47ae', '#a1b4fd']),
+          )
+        }
+        dab(c, 1, -1, 0.8, 7, 3, '#fde683')
+      })
+  }
+}
 function feather(c, outline, palette, seed) {
   let r = rand(seed)
   c.save()
@@ -324,36 +434,55 @@ function feather(c, outline, palette, seed) {
   for (let j = 0; j < 360; j++) {
     let x = r() * 310 - 137,
       y = r() * 155 - 287
-    dab(c, x, y, x > 45 ? 0.19 : 0.35 * sin(x * 0.04), 7 + 17 * r(), 0.8 + r() * 3, hue(r, palette))
+    let theta = x > 45 ? 0.19 : y < -210 ? 1.3 : 0.35 * sin(x * 0.04)
+    dab(c, x, y, theta, 7 + 17 * r(), 0.8 + r() * 3, hue(r, palette))
   }
   c.restore()
 }
 export function draw(c, { t, q, x, y, k }) {
   let v = S(1.92, 2.3, t) * S(4.26, 3.88, t)
   layer(c, '12sky', firmament, -7 * (t + 0.5), 1100)
+  halo(c, 895 - 7 * t, 302, 167, '#ffb92748', 0.9 + 0.1 * sin(t * TAU))
   let spin = bake('12spin', vortex, 256, 256, 1.92, 0)
   for (let [X, Y, s] of [
     [370, 348, 1],
     [668, 362, 0.82],
   ]) {
+    const xx = mix(X - 7 * t, x + (X > 500 ? 97 : -90), v * 0.83)
     group(
       c,
-      X - 7 * t,
-      Y,
-      s * (1 + 0.07 * v),
+      xx,
+      Y - 19 * v,
+      s * (1 - 0.14 * v),
       () => {
         c.drawImage(spin, -128, -128, 256, 256)
+        halo(c, 0, 0, 43, '#ffd4319a')
       },
-      1.52 * TAU * (q * 0.13 + 0.87 * (ramp(q - 2) - ramp(q - 3.65))) + (X > 500 ? 1.1 : 0),
+      TAU * (q * 0.13 + 0.87 * (ramp(q - 2) - ramp(q - 3.65))) + (X > 500 ? 1.1 : 0),
     )
   }
   function ramp(x) {
     return x < 0 ? 0 : x < 0.35 ? (x * x) / 0.7 : x - 0.175
   }
   layer(c, '12ridge', landscape, -19 * (t + 0.5), 1200)
+  for (let i = 0; i < 11; i++) {
+    let lampX = 277 + 76 * i - 19 * (t + 0.5),
+      lampY = 566 + 8 * cos(24 * i)
+    halo(c, lampX, lampY, 42, '#ffb5367d', 0.38 + 0.62 * S(0, 1, 1 - Math.abs(x - lampX) / 198))
+  }
+  halo(c, 864 - 19 * (t + 0.5), 498, 48, '#ffba2b80', 0.46 + 0.41 * sin(t * TAU))
   layer(c, '12road', road, -58 * (t + 0.5), 1440)
+  // The moon is high to the right. Project the moving spokes into the ochre.
+  group(c, x, y, 1, () => {
+    c.transform(1, 0, 0.48, -0.215, 0, 0)
+    alpha(c, 0.43, () => stencil(c, 0, 0, k, q, '#102439'))
+  })
+  halo(c, x + 100, y - 125, 154, '#ffcc4b41')
   rider(c, x, y, k, q, {
-    body: '#ffe8a0',
+    headShift: 0,
+    nod: -0.115 * v,
+    lookY: -2.5 * v,
+    body: grad(c, 0, -286, -29, -145, '#fffacb', '#ffea96', '#99bfbe', '#6e959e'),
     shade: '#779fab',
     metal: yellow,
     ink: deep,
@@ -371,15 +500,19 @@ export function draw(c, { t, q, x, y, k }) {
       }
     },
     face(z) {
+      path(z, 'M52 -267 Q104 -257 164 -237', null, '#fff9b3', 2)
+    },
+    pouchHatch(z) {
       feather(z, pouch, [yellow, light, '#de6110'], 12)
     },
-    plumage(z) {
+    bodyHatch(z) {
       feather(z, neck, [light, '#f7eea5', '#668da4', '#dfbd45'], 19)
     },
-    detail(z) {
+    wingHatch(z) {
       feather(z, wing, ['#437783', '#eff5c4', light, '#8db5c1'], 67)
     },
   })
+  layer(c, '12irises', verge, -136 * (t + 0.5), 2000)
   grain(c, 0.13)
   vignette(c, 0.19)
 }

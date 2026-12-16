@@ -54,7 +54,7 @@ function glyph(c, x, y, k, j) {
         I,
         3.3,
       )
-      switch (j % 6) {
+      switch (j % 9) {
         case 0:
           curl(c, 7, -1, 1.4)
           for (let i = -1; i <= 1; i++) bead(c, -22, i * 12, 4, p)
@@ -88,6 +88,23 @@ function glyph(c, x, y, k, j) {
           path(c, 'M-23 13 L-24 -2Q-12 -25 10 -19L23 -13L4 -9L20 4L17 17L-7 18Z', p, I, 2)
           bead(c, -8, -5, 7, P)
           path(c, 'M-1 13L4 7L23 12', null, I, 3)
+          break
+        case 6:
+          path(c, 'M-22 -8Q0 -26 21 -9Q18 0 6 5L14 16H-16L-6 5Q-20 2 -22 -8Z', T, I, 2)
+          bead(c, 0, -6, 7, P)
+          for (let i = -1; i <= 1; i++) oval(c, i * 6, 12, 1.5, 2, I)
+          break
+        case 7:
+          for (let i = -1; i <= 1; i++) {
+            let h = 17 - Math.abs(i) * 6
+            rect(c, i * 14 - 6, -h, 11, h * 2, G, I, 2.6, 5)
+            line(c, i * 14, -h + 6, i * 14, h - 7, I, 2)
+          }
+          break
+        case 8:
+          path(c, 'M-22 8Q-15 -19 0 -20Q22 -13 23 7V13H-22Z', R, I, 2)
+          for (let i = -1; i <= 1; i++) bead(c, 12 * i, 2 + i * i * 3, 4.3, P)
+          line(c, -17, 19, 15, 19, I, 2.4)
       }
     },
     sin(j * 0.8) * 0.055,
@@ -102,20 +119,14 @@ function folio(c) {
     oval(c, x, y, r() * 25, r() * 15, i % 2 ? '#5f2b0910' : '#fff6c91a', null, 1, r() * 6)
   }
   for (let y of [252, 672, 749]) line(c, -10, y, 1200, y, R, 6)
-  for (let j = 0; j < 16; j++) {
-    glyph(c, 42 + 72 * j, 292, 0.93, j + 2)
-    glyph(c, 42 + 72 * j, 711, 1.02, j + 4)
+  for (let j = 0; j < 11; j++) {
+    const x = 177 + j * 72
+    glyph(c, x, 292, 0.91, j + 2)
+    glyph(c, x, 711, 0.96, 13 - j)
   }
-  for (let x of [24, 140, 941, 1050]) {
-    line(c, x, 243, x, 762, '#a4311cc5', 5)
-    rect(
-      c,
-      x - 22,
-      218,
-      59,
-      570,
-      grad(c, x - 22, 0, x + 37, 0, '#29110200', '#2f0f034e', '#fef8d088', '#3b130400'),
-    )
+  for (let x of [79, 998]) {
+    glyph(c, x, 292, 1.03, x)
+    glyph(c, x, 711, 1.06, x + 1)
   }
   for (let j = 0; j < 4; j++)
     for (let i = 0; i < 2; i++) {
@@ -123,12 +134,12 @@ function folio(c) {
         y = 385 + j * 77
       glyph(c, x, y, 1.28, 9 + j - i)
     }
-  rect(c, 158, 331, 763, 325, '#ffebbc66', I, 2)
-  rect(c, 162, 335, 755, 317, null, R, 2)
+  rect(c, 158, 331, 763, 333, '#ffebbc66', I, 2)
+  rect(c, 162, 335, 755, 325, null, R, 2)
   for (let x of [205, 881])
     for (let j = 0; j < 5; j++) glyph(c, x, 367 + j * 63, 0.96, j + (x === 205 ? 2 : 5))
   for (let j = 0; j < 7; j++) {
-    let yy = j * 49 + 357
+    let yy = j * 43 + 358
     path(c, 'M246 ' + yy + ' q-14 -17 4 -18 q18 2 7 19 q-15 20 -6 28 q14 12 13 -8', T, I, 2.7)
     bead(c, 249, yy - 9, 4, P)
   }
@@ -159,7 +170,7 @@ function folio(c) {
     )
   for (let i = 0; i < 80; i++) {
     let x = i * 14
-    path(c, 'M' + x + ' 661 q7 6 14 0', null, I, 3)
+    path(c, 'M' + x + ' 665 q7 4 14 0', null, I, 3)
   }
   for (let j = 0; j < 5; j++)
     for (let i = 0; i < 280; i++) {
@@ -167,18 +178,83 @@ function folio(c) {
         y = [225, 247, 765, 743, 667][j] + r() * 15
       oval(c, x, y, r() * 8, r() * 4, j % 2 ? '#d7ba94a0' : '#51291286')
     }
+  // Cloth fibres, clay worn through at the mountain and valley folds.
+  for (let j = 0; j < 4800; j++) {
+    let x = r() * 1130,
+      y = 217 + r() * 567
+    line(c, x, y, x + 2 + r() * 17, y + r() * 6 - 3, j % 3 ? '#37191114' : '#ffedbc31', 0.35 + r() * 0.6)
+  }
+  for (let x of [24, 136, 942, 1055]) {
+    rect(
+      c,
+      x - 38,
+      218,
+      72,
+      566,
+      grad(c, x - 38, 0, x + 34, 0, '#59270300', '#38120528', '#280d014f', '#f6dc994e', '#ffdf9100'),
+    )
+    let edge = []
+    for (let i = 0; i <= 145; i++) {
+      let Y = 218 + 4 * i,
+        X = x + r() * 2 - 1.5
+      edge.push([X, Y])
+      line(c, X, Y, X - 2 - r() ** 4 * 11, Y + 2 - r() * 4, '#63301870', 0.4 + 1.4 * r())
+      line(c, X + 2, Y, X + 3 + r() ** 4 * 9, Y + r() * 3, '#fff1ccac', 0.4 + r())
+    }
+    poly(c, edge, null, '#592811', 1.4, false)
+  }
+  // A reserved water glyph brackets the rider without stealing its silhouette.
+  for (let i = 0; i < 2; i++)
+    group(
+      c,
+      i ? 713 : 271,
+      345,
+      i ? -1 : 1,
+      () => {
+        path(
+          c,
+          'M0 76V8Q0 0 8 0H102L73 17H56Q40 12 52 6Q56 4 62 9H68Q60 -2 48 3Q31 13 45 21Q22 17 17 45Z',
+          T,
+          I,
+          1.9,
+        )
+        curl(c, 21, 19, 0.64, pi)
+        for (let j = 0; j < 4; j++) oval(c, 4, 14 * j + 9, 1.65, 2.6, P)
+      },
+      0,
+      1,
+    )
   grain(c, 0.14)
 }
 function count(c, n, t) {
-  let pulse = 1 + 0.12 * (1 - S(0, 0.19, t % 1))
+  const age = t - Math.floor(t),
+    impact = 1 - S(0.02, 0.25, age)
+  // Every revolution sends a single drop of red pigment into the counter.
+  let pulse = 1 + impact * 0.14
   group(c, 780, 530, pulse, () => {
     if (!n) {
       path(c, 'M-26 -1Q-21 -17 0 -15 Q25 -15 29 -2 L18 8Q3 20 -13 9Z', G, I, 3)
       path(c, 'M-23 -2Q-4 4 23 -4 M-6 -14L-13 -3 M6 -14L-2 -1 M19 -10L10 -1 M-2 4L-6 10', null, I, 2.5)
     }
-    if (n >= 5) rect(c, -30, 1, 60, 12, R, I, 2.7, 5)
-    for (let i = 0; i < n % 5; i++)
-      oval(c, (i - ((n % 5) - 1) / 2) * 16, n >= 5 ? -11 : 0, 6.3, 6.3, R, I, 2.2)
+    let flatten = n === 4 ? S(0.83, 1, age) : 0
+    if (n >= 5) {
+      rect(c, -31, -5, 62, 14, R, I, 2.6, 5)
+      line(c, -26, -2, 19, -2, '#eea456', 1.1)
+    }
+    for (let j = 0; j < n % 5; j++) {
+      let X = (j - ((n % 5) - 1) / 2) * 16,
+        Y = n >= 5 ? -14 : 0,
+        newDot = j === (n % 5) - 1
+      oval(c, X, Y, 6.35 + flatten * 0.4, 6.8 - (newDot ? impact * 1.5 : 0), R, I, 2.2)
+      oval(c, X - 2, Y - 2, 1.5, 1.5, G)
+    }
+    if (n > 0 && impact > 0.01)
+      alpha(c, impact, () => {
+        for (let j = 0; j < 9; j++) {
+          let a = (TAU * j) / 9
+          oval(c, 32 * cos(a), 19 * sin(a), 3, 1.2, R, null, 0, a)
+        }
+      })
   })
   group(
     c,
@@ -210,11 +286,38 @@ function plume(c, x, y, k, a, p) {
   )
 }
 export function draw(c, { x, y, t, k }) {
-  let slide = 40 + (t - 3) * 10
+  let slide = 40 + (t - 3) * 6
   layer(c, '07-codex', folio, -slide, 1130)
   group(c, -slide, 0, 1, () => count(c, Math.max(0, Math.floor(t + 1e-6)), t))
   let middle = S(-0.06, 0.5, t) * S(6.1, 5.4, t)
-  rider(c, x + (457 + (x - 500) * 0.47 - x) * middle, y, k, t, {
+  let age = t - Math.floor(t),
+    hit = (1 - S(0.02, 0.37, age)) * middle
+  for (let edge of [136, 942]) {
+    let X = edge - slide
+    rect(
+      c,
+      X - 85,
+      218.75,
+      135,
+      562.5,
+      grad(
+        c,
+        X - 85,
+        0,
+        X + 50,
+        0,
+        '#44220e00',
+        '#54220c0a',
+        'rgba(60,25,16,' + (0.15 + 0.09 * sin(t + edge)) + ')',
+        '#fff7cd20',
+        '#67330800',
+      ),
+    )
+  }
+  rider(c, x + (461 + (x - 500) * 0.38 - x) * middle, y, k, t, {
+    eyeStyle: false,
+    headShift: 0,
+    nod: 0.055 * hit - 0.025 * sin(t * TAU),
     body: P,
     shade: G,
     ink: I,
@@ -225,24 +328,43 @@ export function draw(c, { x, y, t, k }) {
     spokes: 0,
     lw: 3.5,
     simple: true,
-    behind(z) {
-      for (let j = 0; j < 4; j++) plume(z, -68, -184, 0.76 - 0.035 * j, -1.6 + j * 0.24, [T, R, T, G][j])
-      for (let i = 0; i < 5; i++) plume(z, 21, -266, 0.58, -1.31 + i * 0.4, [T, R, T, G, C][i])
+    behind(z, m) {
+      for (let j = 0; j < 4; j++)
+        plume(
+          z,
+          -68,
+          -184 + m.bob,
+          0.79 - 0.035 * j,
+          -1.6 + j * 0.24 + 0.08 * sin(t * TAU - j * 0.49),
+          [T, R, T, G][j],
+        )
     },
     face(z) {
+      for (let i = 0; i < 5; i++)
+        plume(
+          z,
+          21,
+          -272,
+          0.46,
+          -1.31 + i * 0.4 + 0.05 * sin(t * TAU - i * 0.3) - hit * 0.11,
+          [T, R, T, G, C][i],
+        )
       path(z, 'M-14 -278Q-4 -302 23 -285L34 -278L57 -282Q62 -266 40 -268L6 -268L-3 -253Z', R, I, 3.1)
       for (let j = 0; j < 4; j++) bead(z, 2 + j * 13, -277, 5.5, T)
       oval(z, 33, -258, 14, 13, P, I, 2.6)
-      curl(z, 35, -257, 0.67, 2.5)
+      curl(z, 35, -257, 0.67, 2.5 + hit * 0.6)
       path(z, 'M45 -246Q16 -222 -4 -244L-11 -238L-10 -264L-4 -266Q13 -232 45 -246Z', C, I, 3)
+    },
+    pouchHatch(z) {
       path(z, 'M62 -229C95 -229 120 -217 158 -232 Q116 -189 86 -207Z', R, I, 2.1)
       for (let j = 0; j < 5; j++) oval(z, 73 + 15 * j, -241 + j * 1.4, 3.3, 3.3, I)
-      curl(z, 79, -229, 0.93, -1.5)
+      curl(z, 79, -229, 0.82, -1.5)
+      for (let j = 0; j < 7; j++) line(z, 93 + 6 * j, -219 - j * 1.1, 99 + j * 6, -209 - j * 0.9, I, 1.1)
     },
     plumage(z) {
       for (let i = 0; i < 4; i++) bead(z, -5 + i * 11, -216, 6, R)
     },
-    detail(z) {
+    wingHatch(z) {
       path(z, 'M-112 -163Q-89 -202 -53 -189L-18 -180 L-22 -168Q-60 -163 -76 -159Z', T, I, 3)
       for (let i = 0; i < 4; i++) bead(z, -88 + 15 * i, -173 - 3 * sin(i), 6, P)
       curl(z, -20, -169, 1.1)
@@ -262,8 +384,31 @@ export function draw(c, { x, y, t, k }) {
           m.wheel + (j * pi) / 4,
         )
       bead(z, 0, 0, 10, R)
+      group(
+        z,
+        0,
+        0,
+        1,
+        () => {
+          bead(z, 35, 3, 5.6, G)
+          oval(z, 45, 3, 2.3, 2.3, R)
+        },
+        m.wheel,
+      )
     },
   })
+  if (t > 0.52 && t < 5.4 && age > 0.55 && age < 0.962) {
+    let start = x + (461 + (x - 500) * 0.38 - x) * middle + 45
+    for (let j = 3; j >= 0; j--) {
+      let f = S(0.55, 0.999, age - 0.028 * j)
+      if (f <= 0) continue
+      let X = start + (745 - slide - start) * f,
+        Y = 592 - 62 * f - 30 * sin(pi * f)
+      alpha(c, S(0.962, 0.912, age) * S(0.02, 0.1, f), () =>
+        oval(c, X, Y, 6 - j * 1.35, 5.8 - j * 1.35, j ? G : R, I, 1.45),
+      )
+    }
+  }
   grain(c, 0.108)
   vignette(c, 0.22)
 }

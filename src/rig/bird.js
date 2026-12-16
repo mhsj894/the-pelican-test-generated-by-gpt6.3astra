@@ -32,7 +32,9 @@ export function pose(t) {
       [px, py],
     ]
   }
-  return { a, bob, legs: [leg(a + pi), leg(a)], wheel: a * 1.52, head: [30 + sin(a) * 2, -260 + bob] }
+  // One wheel turn per crank turn. This also keeps 24-spoke wheels below
+  // the 30 Hz aliasing threshold in the 60 fps master and matches at cuts.
+  return { a, bob, legs: [leg(a + pi), leg(a)], wheel: a, head: [30 + sin(a) * 2, -260 + bob] }
 }
 // At (9, -277) the neck and crown share the tangent (23, -21).
 export const neck =
@@ -68,6 +70,8 @@ export function rider(c, x, y, k, t, options = {}) {
   const p = { ...defaults, ...options },
     m = pose(t),
     { ink: I, body: B, shade: D, beak: E, sac: P, bike: R, metal: M, lw: w } = p
+  if (p.headShift !== undefined) m.head[0] = 30 + p.headShift
+  if (p.wheelAngle !== undefined) m.wheel = p.wheelAngle
   group(
     c,
     x,
@@ -85,7 +89,19 @@ export function rider(c, x, y, k, t, options = {}) {
             line(c, 0, 0, 49 * cos(a), 49 * sin(a), I, w * 0.34)
           }
           oval(c, 0, 0, 6, 6, M, I, w * 0.65)
-          if (!p.simple) oval(c, 46 * cos(m.wheel), 46 * sin(m.wheel), 2.8, 2.8, M, I, 0.7)
+          if (!p.simple) {
+            group(
+              c,
+              0,
+              0,
+              1,
+              () => {
+                path(c, 'M37 -1.4 L46 -2 L47 2 L37 1.4Z', M, I, 0.65)
+                line(c, 43, -1, 43, 1, I, 0.62)
+              },
+              m.wheel + (0.5 * pi) / Math.max(1, p.spokes),
+            )
+          }
           p.wheel?.(c, m, p)
         })
       }
@@ -93,16 +109,28 @@ export function rider(c, x, y, k, t, options = {}) {
         let [a, b, [x, y]] = m.legs[i],
           feet = i ? E : P
         line(c, 0, -65, x, y, I, 4)
-        line(c, x - 9, y, x + 12, y, I, 5)
-        poly(c, [a, b, [x - 5, y - 6]], null, I, w * 3.35, false)
-        poly(c, [a, b, [x - 5, y - 6]], null, feet, w * 1.9, false)
+        let tilt = -0.14 * cos(m.a + pi * (1 - i))
+        group(
+          c,
+          x,
+          y,
+          1,
+          () => {
+            rect(c, -10, -2.25, 22, 4.5, I, null, 0, 1)
+            if (!p.simple) line(c, -6, 0, 8, 0, M, 1.2)
+          },
+          tilt,
+        )
+        const ankle = [x - 5 * cos(tilt) + 8 * sin(tilt), y - 5 * sin(tilt) - 8 * cos(tilt)]
+        poly(c, [a, b, ankle], null, I, w * 3.35, false)
+        poly(c, [a, b, ankle], null, feet, w * 1.9, false)
         group(
           c,
           x,
           y - 3,
           () =>
             path(c, 'M-10 -9 Q-8 -12 -3 -10 L18 -5 L14 -3 L19 1 L-6 1 Q-12 1 -10 -9', feet, I, w * 0.72),
-          -0.18 * cos(m.a + pi * (1 - i)),
+          tilt,
         )
       }
       leg(0)
@@ -146,10 +174,15 @@ export function rider(c, x, y, k, t, options = {}) {
             })
             path(c, bill, E, I, w * 0.9)
             if (!p.simple) path(c, 'M55 -259 Q88 -256 157 -235', null, B, w * 0.57)
-            path(c, 'M19 -261 Q32 -276 50 -264 L42 -249 Q32 -244 19 -261', E, I, w * 0.5)
-            oval(c, 34, -260, p.eyeSize || 8.2, p.eyeSize || 8.2, p.eye || B, I, w * 0.75)
-            oval(c, 36 + (p.lookX || 0), -260 + (p.lookY || 0), p.pupil || 4, p.pupil || 4, I)
-            if (!p.simple) oval(c, 37, -262, 1.25, 1.25, B)
+            if (p.eyeStyle !== false) {
+              path(c, 'M19 -261 Q32 -276 50 -264 L42 -249 Q32 -244 19 -261', E, I, w * 0.5)
+              const cx = 36 + (p.lookX || 0),
+                cy = -260 + (p.lookY || 0)
+              const ry = p.eyeSize || 8.2
+              oval(c, 34, -260, ry, ry, p.eye || B, I, w * 0.75)
+              oval(c, cx, cy, p.pupil || 4, p.pupil || 4, I)
+              if (!p.simple) oval(c, cx + 1, cy - 1.7, 1.15, 1.15, B)
+            }
             p.face?.(c, m, p)
           },
           p.nod || 0,

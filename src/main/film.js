@@ -63,6 +63,16 @@ function gate(c, x, i, u) {
     a = electric ? '#66ffae' : '#f5d289',
     h = electric ? '#0d392d' : '#48301b'
   group(c, x, 500, 1, () => {
+    for (let d of [-1, 1]) {
+      rect(
+        c,
+        d < 0 ? -70 : 16,
+        -320,
+        54,
+        640,
+        grad(c, d * 16, 0, d * 70, 0, electric ? '#76fda137' : '#1a060881', '#10080000'),
+      )
+    }
     c.shadowBlur = 22
     c.shadowColor = electric ? a : '#150901ab'
     rect(c, -19, -316, 38, 632, grad(c, -18, 0, 18, 0, h, a, h, a, h))
@@ -72,9 +82,53 @@ function gate(c, x, i, u) {
       path(c, 'M' + d * 17 + ' -245 l' + d * 105 + ' -62 H0 Z', h, a, 3)
       path(c, 'M' + d * 17 + ' 245 l' + d * 105 + ' 62 H0 Z', h, a, 3)
     }
+    for (let d of [-1, 1])
+      for (let v of [-1, 1])
+        group(
+          c,
+          0,
+          0,
+          d,
+          () => {
+            path(
+              c,
+              'M17 259Q24 276 60 263Q43 267 41 280 M17 242 Q31 265 71 269 M16 235 L25 242 L22 248',
+              null,
+              a,
+              1.3,
+            )
+            path(c, 'M19 237 Q24 264 55 266 Q30 251 19 237', a)
+            oval(c, 27, 256, 2.6, 2.6, a)
+            if (electric)
+              for (let j = 0; j < 5; j++) line(c, 19, 230 - 6 * j, 26 + 3 * j, 230 - 6 * j, a, 1.21)
+          },
+          0,
+          v,
+        )
     rect(c, -8, -300, 16, 600, h, a, 1)
-    for (let j = -12; j < 13; j++)
-      group(c, 0, j * 23, 1, () => rect(c, -4, -4, 8, 8, j % 2 ? a : null, a, 1), pi / 4)
+    for (let j = -12; j < 13; j++) {
+      let y = j * 23
+      if (electric) {
+        let k = 0.5 + 0.5 * sin(u * 29 + j)
+        oval(c, 0, y, 1 + k * 2, 1 + k * 2, a)
+        path(c, 'M0 ' + y + 'l4 7 -8 8 4 8', null, a, 0.96)
+      } else {
+        path(c, 'M0 ' + (y - 10) + 'q10 10 0 20q-10 -10 0 -20Z', j % 2 ? a : null, a, 1.1)
+        oval(c, 0, y, 1.6, 2.6, j % 2 ? h : a)
+        for (let d of [-1, 1]) oval(c, d * 11.6, y, 1.3, 1.3, '#fff4c8')
+      }
+    }
+    let y = u * 810
+    let x = electric ? 0 : -14
+    rect(
+      c,
+      x - 2,
+      y - 110,
+      4,
+      220,
+      grad(c, 0, y - 110, 0, y + 110, '#ffeed100', '#ffffffbf', '#fff4e000'),
+    )
+    path(c, 'M' + x + ' ' + y + 'm-23 0l21 -2 2 -39 2 39 22 2 -22 2 -2 29 -2 -29Z', '#fffadae5')
   })
 }
 export function renderAt(c, t) {

@@ -36,10 +36,7 @@ function cart(c, x, y, t, turn, flag) {
       path(c, 'M-23 -247 q' + j * 5 + ' 24 ' + j * 17 + ' 37', null, stone, 1.6)
     for (let j = 0; j < 18; j++) line(c, -120 + 11.8 * j, -202, -121 + 11.8 * j, -192, white, 1.8)
     path(c, 'M-97 -208 Q-93 -152 -85 -87 L-114 -87Z', white)
-    for (let [j, h] of [
-      [-54, 1],
-      [6, 0.84],
-    ]) {
+    for (let [j, h] of [[-54, 1]]) {
       group(c, j, -94, h, () => {
         path(c, 'M-26 -5 Q-29 -27 -21 -47 L-11 -76 L2 -76 Q12 -68 14 -48 L31 -8Z', white)
         path(c, 'M-14 -60 Q8 -37 27 -35 Q-4 -35 -12 -47 M-24 -9 Q-12 -17 11 -19', null, stone, 2)
@@ -64,7 +61,7 @@ function cart(c, x, y, t, turn, flag) {
       })
     }
     // Reins, pole and cab
-    path(c, 'M-6 -151 L58 -128 L193 -178 M25 -144 L191 -172', null, white, 2.1)
+
     path(c, 'M-90 -114 L54 -114 L67 -62 L-74 -60 L-96 -103 Z', stone, white, 4.5)
     rect(c, -78, -107, 127, 10, white)
     for (let i = -68; i < 57; i += 11) line(c, i, -96, i + 7, -68, white, 2.5)
@@ -85,7 +82,7 @@ function cart(c, x, y, t, turn, flag) {
         oval(c, 0, 0, 3, 3, white)
         oval(c, 0, -38, 3, 3, white)
       },
-      t * TAU * 1.52,
+      (t * marchSpeed) / 55.5,
     )
     // Figure at the prow turns, pointing out the strange arrival
     group(c, 40, -103, 0.84, () => {
@@ -94,7 +91,7 @@ function cart(c, x, y, t, turn, flag) {
         c,
         0,
         -59,
-        1 - 2 * turn,
+        turn < 0.5 ? 1 : -1,
         () => {
           path(
             c,
@@ -115,6 +112,8 @@ function cart(c, x, y, t, turn, flag) {
         -turn * 0.83,
       )
     })
+    path(c, 'M34 -140 Q58 -124 78 -137 L81 -142 L83 -135 Q63 -113 35 -117Z', white, stone, 1.25)
+    oval(c, 82, -138, 4, 4, white)
     if (flag) {
       line(c, -92, -79, -144, -257, white, 4)
       path(c, 'M-140 -252 q-32 -13 -73 4 t-53 -9 q12 28 67 21 l-36 18 q41 3 99 -9Z', white)
@@ -122,43 +121,97 @@ function cart(c, x, y, t, turn, flag) {
     }
   })
 }
+// One stride per second. All four feet travel backwards relative to the
+// torso during stance. At lift-off and touchdown the horizontal speed
+// matches the ground, including its camera motion.
+export const marchSpeed = 134
+export function hoof(t, hind, near) {
+  const contact = 0.595,
+    phase = (hind ? 0 : 0.25) + (near ? 0.5 : 0)
+  const u = t - phase - Math.floor(t - phase),
+    swing = Math.max(0, (u - contact) / (1 - contact))
+  const reach = marchSpeed * (contact / 2 - u + swing * swing * (3 - 2 * swing))
+  const lift = sin(pi * swing) ** 2
+  return {
+    u,
+    reach,
+    lift,
+    x: (hind ? -42 : 42) + reach,
+    y: -0.8 - (hind ? 25 : 29) * lift,
+    grounded: u <= contact,
+  }
+}
 function horse(c, x, y, t, u) {
   let q = t * TAU
   group(c, x, y, 1, () => {
-    function legs(k, back) {
-      let a = q + k * 2.7,
-        b = sin(a),
-        d = cos(a)
-      for (let i of [0, 1]) {
-        let z = i ? -1 : 1,
-          hip = i ? -41 : 38,
-          X = hip + z * 43 * b + 8,
-          Y = -4 - Math.max(0, d) * 32
-        let knee = hip + z * (12 + 15 * b + 18 * d),
-          ky = Y * 0.45 - 46 + 3 * b
-        let foot = X - 6
+    function legs(near) {
+      for (let hind of [true, false]) {
+        let { x: X, y: Y, lift, reach, u: phase } = hoof(t, hind, near)
+        let hip = hind ? -41 : 41,
+          h = -97 - 2.4 * cos(q * 2)
+        const colour = near ? white : '#ada892'
+        const knee = hip + (hind ? 15 : 4) + reach * 0.37 + lift * (hind ? 4 : 14)
+        const jointY = h + (Y - h) * (hind ? 0.36 : 0.53)
+        const heel = hind ? hip - 11 + reach * 0.58 - 7 * lift : knee + (X - knee) * 0.52 - 8 * lift
+        const ankleX = X - 6 - 3.5 * lift
+        const ankleY = Y - 11
+        const flex = hind ? Y - 34 - lift * 6 : jointY + (ankleY - jointY) * 0.43
+        let contour = [
+          [hip - 15, h - 10],
+          [hip + 13, h - 11],
+          [knee + 6, jointY - 5],
+          [knee + 4, jointY + 3],
+          [heel + 3.5, flex],
+          [ankleX + 3.5, ankleY],
+          [X + 3, Y - 5],
+          [X - 5, Y - 3],
+          [ankleX - 4, ankleY],
+          [heel - 4, flex + 2],
+          [knee - 6, jointY],
+          [hip - 11, h + 12],
+        ]
+        poly(c, contour, colour, stone, near ? 1.15 : 1.8)
+        // Maintain a solid silhouette at the hock even when the leg folds back.
         poly(
           c,
           [
-            [hip - 13, -111],
-            [hip + 14, -113],
-            [knee + 5, ky],
-            [foot + 3, Y - 7],
-            [X + 7, Y - 6],
-            [X + 10, Y],
-            [X - 4, Y],
-            [foot - 4, Y - 5],
-            [knee - 6, ky - 5],
+            [hip, h],
+            [knee, jointY],
+            [heel, flex],
+            [ankleX, ankleY],
+            [X - 2, Y - 5],
           ],
-          white,
-          stone,
-          back ? 0.7 : 1.4,
+          null,
+          colour,
+          6.65,
+          false,
         )
-        if (!back) oval(c, hip, -105, 11, 13, white)
-        line(c, knee - 4, ky, knee + 4, ky - 1, stone, 1.5)
+        group(
+          c,
+          X,
+          Y,
+          1,
+          () => {
+            path(c, 'M-8 -7 L2 -7 Q7 -6 9 0 H-6 L-10 -2Z', colour, stone, 1)
+            line(c, -6, -2, 5, -2, stone, 1)
+          },
+          lift * 0.3 * sin(phase * TAU),
+        )
+        if (near) {
+          oval(c, hip, h - 4, hind ? 16 : 14, 17, white)
+          path(
+            c,
+            'M' + (hip - 7) + ' ' + (h + 1) + ' q3 10 ' + (knee - hip + 2) + ' ' + (jointY - h - 7),
+            null,
+            stone,
+            1.35,
+          )
+          line(c, heel - 2, flex + 2, ankleX - 1, ankleY - 1, stone, 1)
+          oval(c, knee, jointY, 3, 2.2, stone)
+        }
       }
     }
-    legs(0, true)
+    legs(false)
     group(c, 0, -5 - 4 * cos(q * 2), 1, () => {
       path(
         c,
@@ -186,8 +239,7 @@ function horse(c, x, y, t, u) {
       path(c, 'M-43 -125 L-15 -80 M-32 -125 L-6 -82 M16 -118 Q42 -105 73 -123', null, stone, 4)
       for (let j = 0; j < 5; j++) oval(c, -38 + j * 5, -116 + j * 7, 1.8, 1.9, white)
       for (let j = 0; j < 7; j++) oval(c, 19 + j * 8, -113 + sin(j * 0.55) * 4, 1.6, 1.6, white)
-      path(c, 'M-25 -112 Q5 -82 76 -141 L98 -151 M91 -149 Q67 -101 -17 -98', null, white, 2.5)
-      path(c, 'M-21 -112 Q3 -92 66 -135', null, stone, 1.7)
+
       if (u > 0)
         group(
           c,
@@ -195,19 +247,29 @@ function horse(c, x, y, t, u) {
           -184,
           u,
           () => {
-            path(c, 'M0 0 Q-17 -15 -1 -28 L5 -27 Q18 -18 0 0', white)
-            line(c, 1, -4, 2, -25, stone, 1.6)
+            path(c, 'M0 0 Q-6 -22 -35 -20 Q-22 -32 -10 -27 Q-19 -33 -28 -34 Q1 -38 2 -3Z', white)
+            path(c, 'M0 -6 Q-2 -24 -20 -25', null, stone, 1.5)
+            oval(c, 0, 0.5, 6, 5.5, white, stone, 1.3)
+            oval(c, 0, 0.5, 2.6, 2.5, stone)
           },
           0.19 * sin(q),
         )
     })
-    legs(1, false)
+    legs(true)
+    const bit = -157 - 4 * cos(q * 2)
+    for (let j = 0; j < 2; j++) {
+      const d = 'M-101 -138 Q-26 ' + (-114 + j * 15) + ' 92 ' + (bit + j * 2)
+      path(c, d, null, stone, 4.75)
+      path(c, d, null, white, 2.1)
+    }
+    oval(c, 92, bit, 4, 4, stone, white, 1.6)
+    oval(c, -101, -138, 4, 4, white, stone, 1.3)
   })
 }
 function relief(c) {
   for (let y of [227, 235, 303, 311, 661, 670, 747, 754, 769])
-    line(c, 0, y, 1500, y, bone, y % 2 ? 2.3 : 5.5)
-  for (let i = 0; i < 19; i++) {
+    line(c, 0, y, 2040, y, bone, y % 2 ? 2.3 : 5.5)
+  for (let i = 0; i < 25; i++) {
     let p = 87 * i
     group(c, p, 269, 1, () => {
       path(
@@ -233,7 +295,7 @@ function relief(c) {
       for (let x of [-22, 22]) oval(c, x, 0, 4, 4, stone)
     })
   }
-  for (let k = 0; k < 6; k++)
+  for (let k = 0; k < 8; k++)
     group(c, k * 302, 350, 1, () => {
       path(
         c,
@@ -258,16 +320,16 @@ function relief(c) {
 function weather(c) {
   let r = rand(93)
   for (let i = 0; i < 430; i++)
-    wash(c, r() * 1450, 214 + r() * 570, r() * 32, 2 + r() * 22, i % 2 ? stone : white, i, 0.014)
+    wash(c, r() * 1980, 214 + r() * 570, r() * 32, 2 + r() * 22, i % 2 ? stone : white, i, 0.014)
   for (let j = 0; j < 13; j++) {
-    let x = r() * 1450,
+    let x = r() * 1980,
       y = r() * 500 + 217,
       pts = []
     for (let i = 0; i < 26; i++) pts.push([(x += r() * 16 - 7), (y += r() * 11)])
     ink(c, pts, 1.8, '#d8d0bf60', j, 0.7)
   }
   for (let j = 0; j < 32500; j++) {
-    let x = r() * 1450,
+    let x = r() * 1980,
       y = r() * 567 + 218
     oval(
       c,
@@ -284,13 +346,23 @@ function weather(c) {
 }
 export function draw(c, { x, y, t, q, k }) {
   paper(c, '#222321', 'han')
-  const scroll = -60 * (t + 0.55)
-  layer(c, '03-carving', relief, scroll, 1450)
-  let a = x + 12 * sin(pi * t * 0.667)
-  cart(c, a - 443, 659, t, S(2, 2.28, t), true)
-  horse(c, a - 260, 659, t, S(2.1, 2.38, t))
-  cart(c, a + 318, 659, t, S(2.35, 2.6, t), false)
-  horse(c, a + 507, 659, t, S(2.58, 2.93, t))
+  const scroll = x - 500 - marchSpeed * (t + 0.6)
+  layer(c, '03-carving', relief, scroll, 1980)
+  let a = x
+  // Pale, worn intaglio ridges along the road. Track the actual contacts.
+  let r = rand(361)
+  for (let j = 0; j < 396; j++) {
+    let xx = 5 * j + scroll,
+      delta = r(),
+      dy = r(),
+      w = r()
+    if (xx < -15 || xx > 1010) continue
+    line(c, xx, 665, xx + delta * 11, 664 + dy * 3, '#d3ccb38b', 0.5 + w)
+  }
+  cart(c, a - 467, 659, t, S(2, 2.28, t), true)
+  horse(c, a - 284, 659, t, S(2.1, 2.38, t))
+  cart(c, a + 329, 659, t, S(2.35, 2.6, t), false)
+  horse(c, a + 512, 659, t, S(2.58, 2.93, t))
   rider(c, x, y, k, q, {
     ink: white,
     shade: stone,
@@ -334,7 +406,16 @@ export function draw(c, { x, y, t, q, k }) {
       )
     },
   })
-  layer(c, '03-wear', weather, scroll, 1450)
+  layer(c, '03-wear', weather, scroll, 1980)
+  const X = 140 * t
+  rect(
+    c,
+    0,
+    218,
+    1000,
+    564,
+    grad(c, X - 240, 220, X + 160, 450, '#c2ac7100', '#dac29115', '#edd39d04', '#8abbd000'),
+  )
   grain(c, 0.26)
   vignette(c, 0.23)
   group(

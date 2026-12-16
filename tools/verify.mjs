@@ -85,7 +85,7 @@ for (let time of [
 }
 console.log('Decoding picture and making contact sheet')
 let stamps = [
-  8, 14, 20, 26, 32.85, 38, 46.2, 50, 56, 62, 67.75, 74, 80, 86, 92.4, 97.62, 104, 110, 116, 124,
+  8, 14, 20, 26, 30.73, 38, 46.2, 50, 56, 62, 67.75, 74, 80, 86, 92.4, 97.62, 104, 110, 116, 124,
 ]
 let filter =
   'select=' +

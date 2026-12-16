@@ -161,6 +161,57 @@ function lotus(c, x, y, k, seed) {
     -0.12,
   )
 }
+function damselfly(c, t, x, y) {
+  let u = S(0.51, 1.88, t),
+    v = S(2.75, 4.17, t)
+  let X = x - 297 * (1 - u) - 204 * v
+  let Y = y + (-130 + 21 * sin(t * 8)) * (1 - u) - v * (126 + 17 * sin(t * 6))
+  let a = 0.65 + 0.2 * sin(t * 40) + 0.23 * u * (1 - v)
+  group(
+    c,
+    X,
+    Y,
+    0.84,
+    () => {
+      for (let j = 0; j < 2; j++)
+        group(
+          c,
+          -2,
+          -4,
+          1,
+          () => {
+            path(
+              c,
+              'M0 0Q-35 -9 -38 -22Q-23 -25 0 0Z M0 0Q-39 -2 -41 -11Q-36 -22 0 0Z',
+              '#d7d5c495',
+              grey,
+              0.77,
+            )
+            line(c, 0, 0, -33, -21, '#23231ea0', 0.52)
+            line(c, 0, 0, -35, -13, '#23231e86', 0.74)
+          },
+          j ? 0.41 : -0.33,
+          a,
+        )
+      ink(
+        c,
+        [
+          [-49, -4],
+          [-24, -4],
+          [-1, -8],
+          [6, -7],
+        ],
+        2.4,
+        black,
+        67,
+      )
+      oval(c, 7, -7, 3.6, 3.1, black)
+      oval(c, 8, -8, 0.8, 0.6, bone)
+      path(c, 'M0 -7 L4 0 M-5 -6L-10 0', null, black, 1.2)
+    },
+    0.02 + sin(t * 7) * 0.08,
+  )
+}
 function margin(c) {
   lotus(c, 967, 514, 1.13, 78)
   lotus(c, -46, 596, 0.93, 16)
@@ -228,6 +279,54 @@ function margin(c) {
       0.5,
     )
   })
+  // One broken lotus cup, with an irregular wash and a few dry contours.
+  stroke(
+    c,
+    [
+      [44, 663, 0.2],
+      [76, 577, 0.72],
+      [112, 525, 1],
+      [146, 462, 0.34],
+    ],
+    3.5,
+    black,
+    36,
+    0.39,
+  )
+  group(
+    c,
+    146,
+    462,
+    0.91,
+    () => {
+      stroke(
+        c,
+        [
+          [0, 0, 0.23],
+          [-8, -13, 0.88],
+          [-1, -33, 0.33],
+        ],
+        25,
+        grey,
+        7,
+        0.52,
+      )
+      stroke(
+        c,
+        [
+          [-26, -29, 0.12],
+          [-2, -36, 1],
+          [19, -33, 0.02],
+        ],
+        20,
+        black,
+        18,
+        0.36,
+      )
+      for (let j = 0; j < 8; j++) oval(c, -18 + j * 4.6, -34 + 4 * sin(j * 4), 1.84, 1.6, '#c1b9a6')
+    },
+    0.42,
+  )
   let r = rand(712)
   for (let i = 0; i < 74; i++)
     oval(c, 818 + r() * 169, 546 + r() * 146, 4 * r() ** 2, 2 * r(), i % 2 ? black : grey)
@@ -595,8 +694,8 @@ export function draw(c, { t, x, y, q, k }) {
           [0, 666, 0.1],
           [333, 659, 0.54],
           [466, 660, 0.7],
-          [702, 663, 0.4],
-          [1021, 655, 0.5],
+          [702, 660, 0.4],
+          [1021, 660, 0.5],
           [1460, 660, 0.02],
         ],
         4.8,
@@ -627,7 +726,33 @@ export function draw(c, { t, x, y, q, k }) {
   let u = S(1.8, 2.12, t) * S(5.04, 4.53, t),
     m = pose(q),
     a = S(2.26, 2.47, t) * S(4.92, 4.69, t)
-  let z = k + 0.117 * u
+  let z = k + 0.105 * u
+  // The bottom of both wheels meets the same wavering shoreline wash.
+  for (let d of [-90, 96]) {
+    let X = x + d * z
+    let R = rand(92)
+    for (let j = 0; j < 11; j++) {
+      let Y = y + 4 + j * 3.5
+      line(c, X - 23 - R() * 7, Y, X + 23 + R() * 7, Y, '#3a392912', 0.7)
+    }
+    for (let h of [0, 1, 2]) {
+      let age = ((t + 10) * 2 + 0.32 * h) % 1
+      alpha(c, 0.32 * (1 - age), () =>
+        oval(c, X - age * 39, y + 2 + age * 7, 43 * age + 4, age * 2.67, null, grey, 0.88),
+      )
+    }
+    ink(
+      c,
+      [
+        [X - 24, y + 2],
+        [X, y + 1],
+        [X + 19, y + 1],
+      ],
+      1.41,
+      '#19191082',
+      12,
+    )
+  }
   group(c, x, y, z, () => {
     bicycle(c, m)
     group(c, 0, m.bob, 1, () => patch(c, 'body', body, -162, -281, 262, 164))
@@ -640,43 +765,73 @@ export function draw(c, { t, x, y, q, k }) {
         patch(c, 'head', head, -66, -62, 236, 151)
         let h = 14 - 12 * (S(1.91, 2.02, t) * S(2.15, 2.02, t) + S(4.52, 4.62, t) * S(4.8, 4.62, t))
         oval(c, 4, -1, 17, h, bone, black, 2.5, 0.16)
-        oval(c, 8 - 8 * u, -1 - (h - 4) * u, 5.6, Math.min(5, h - 1), black)
+        let blink = S(2.04, 2.21, t) * S(4.66, 4.53, t)
+        c.save()
+        c.beginPath()
+        c.ellipse(4, -1, 16.72, h, 0.16, 0, TAU)
+        c.clip()
+        oval(c, 8 - 10 * blink, -1 - (h - 3.9) * blink, 5.9, Math.min(5.62, h - 0.91), black)
+        c.restore()
         path(c, 'M-18 -19 Q10 -12 24 -14', null, black, 3)
       },
-      u * -0.115,
+      u * -0.128,
     )
   })
+  damselfly(c, t, x + z * (m.head[0] - 4 * u), y + z * (m.head[1] - 38))
   // The tiny witness adopts precisely the same stare, half a beat late.
-  group(c, 627 - 32 * t, 711 + 4 * sin(t * 3), 1, () => {
-    stroke(
-      c,
-      [
-        [40, 0, 0.08],
-        [7, 2, 1],
-        [-24, 2, 0.23],
-        [-52, -10, 0.01],
-      ],
-      22,
-      grey,
-      40,
-      0.22,
+  let leap = S(3.14, 3.48, t) * S(3.95, 3.48, t)
+  let fishX = 628 - 32 * t + 26 * leap
+  let fishY = 713 + 4 * sin(t * 3) - 22 * leap
+  for (let h = 0; h < 3; h++) {
+    let age = (t * 1.13 + h * 0.34 + 1) % 1
+    alpha(c, 0.42 * (1 - age), () =>
+      oval(c, fishX + 3 - 24 * age, 704 + 6 * h, 63 * age + 5, 5 * age, null, grey, 0.85),
     )
-    ink(
-      c,
-      [
-        [-49, 17],
-        [-35, 5],
-        [-25, 3],
-      ],
-      6,
-      black,
-      38,
-      0.29,
-    )
-    oval(c, 19, 1, 6.7, 6, bone, black, 1.3)
-    oval(c, 22 - 4 * a, 1 - 3.4 * a, 2.7, 2.7, black)
-    for (let j = 0; j < 3; j++) oval(c, 46 + j * 8, -5 - j * 7, 2 + j * 0.4, 2 + j * 0.4, null, grey, 0.8)
-  })
+  }
+  group(
+    c,
+    fishX,
+    fishY,
+    1 + 0.12 * a,
+    () => {
+      path(c, 'M17 0 Q2 -18 -14 -14 L-6 -3 M-4 0 Q-22 8 -12 11 L1 9', grey)
+      let tail = 7 * sin(14 * t)
+      stroke(
+        c,
+        [
+          [40, 0, 0.08],
+          [7, 2, 1],
+          [-24, 2, 0.23],
+          [-52, -10 + tail, 0.01],
+        ],
+        22,
+        grey,
+        40,
+        0.22,
+      )
+      ink(
+        c,
+        [
+          [-49, 13 + tail],
+          [-35, 5],
+          [-25, 3],
+        ],
+        6,
+        black,
+        38,
+        0.29,
+      )
+      oval(c, 19, 1, 6.7, 6, bone, black, 1.3)
+      oval(c, 22 - 4 * a, 1 - 3.4 * a, 2.7, 2.7, black)
+      for (let j = 0; j < 4; j++) {
+        let age = (t + j * 0.25 + 1) % 1
+        alpha(c, (1 - age) * 0.86, () =>
+          oval(c, 41 + age * 24, -3 - 29 * age, 1 + 2 * age, 1 + 2 * age, null, grey, 0.91),
+        )
+      }
+    },
+    0.04 * sin(6 * t) - 0.18 * leap,
+  )
   grain(c, 0.053)
   vignette(c, 0.065)
 }

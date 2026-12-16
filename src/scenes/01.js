@@ -34,17 +34,53 @@ function rock(c) {
     575,
     grad(c, 0, 200, 160, 774, '#92512f', '#cd8247', '#edb775', '#d99859', '#a45d36'),
   )
-  for (let n of [9, 18, 41, 104, 216, 460, 1250]) {
-    let tile = canvas(2 * n, n),
-      z = ctx(tile)
-    for (let i = 0; i < 2 * n; i++)
-      for (let j = 0; j < n; j++) {
-        let v = r()
-        rect(z, i, j, 1, 1, v < 0.45 ? '#5a2713' : '#ffe4a2')
+  // Layered dune sandstone. Build a height field then light its fracture lips.
+  const W = 1560,
+    H = 680,
+    tile = canvas(W, H),
+    z = ctx(tile),
+    im = z.createImageData(W, H),
+    out = im.data
+  const h = new Float32Array(W * H),
+    tone = new Float32Array(W * H)
+  for (let scale of [216, 108, 54, 27, 13, 7, 3, 1]) {
+    const row = Math.ceil(W / scale) + 3
+    const a = Float32Array.from({ length: row * (Math.ceil((H * 1.6) / scale) + 3) }, () => r() - 0.5)
+    const rough = Math.pow(scale, 0.55)
+    for (let j = 0; j < H; j++) {
+      let v = (j * 1.6) / scale,
+        y = Math.floor(v)
+      v -= y
+      v = v * v * (3 - 2 * v)
+      for (let i = 0; i < W; i++) {
+        let u = i / scale,
+          x = Math.floor(u),
+          n = x + row * y
+        u -= x
+        u = u * u * (3 - 2 * u)
+        let f =
+            (a[n] * (1 - u) + a[n + 1] * u) * (1 - v) + (a[n + row] * (1 - u) + a[n + row + 1] * u) * v,
+          k = i + j * W
+        h[k] += rough * (0.5 - Math.abs(f))
+        tone[k] += f * (scale > 54 ? 1 : 0.27)
       }
-    alpha(c, n < 20 ? 0.22 : 0.13, () => c.drawImage(tile, 0, 215, 1300, 575))
+    }
   }
-  for (let i = 0; i < 480; i++) {
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) {
+      let k = i + j * W,
+        g = h[k],
+        light = (g - (h[k - W - 1] ?? g)) * 12 + (g - (h[k - 2 * W - 4] ?? g)) * 6,
+        edge = sin(0.039 * j + 0.009 * i + g * 0.51 + tone[k] * 0.6),
+        v =
+          tone[k] * 26 + light + r() * 9 + edge * 7 + 9 * edge ** 11 - (Math.abs(j - 350) / 350) ** 3 * 33
+      out[4 * k] = 211 + v
+      out[4 * k + 1] = 136 + v * 1.06
+      out[4 * k + 2] = 68 + v * 0.83
+      out[4 * k + 3] = 255
+    }
+  c.drawImage(tile, 0, 215, 1300, 575)
+  for (let i = 0; i < 330; i++) {
     let x = r() * 1300,
       y = r() * 570 + 216,
       a = r() * TAU,
@@ -85,7 +121,7 @@ function rock(c) {
       r() * 1.25,
       i % 3 ? '#ffefbe3b' : '#56221347',
     )
-  grain(c, 0.21)
+  grain(c, 0.09)
 }
 function cow(c, x, y, k, dir, u, col = rust) {
   group(
@@ -122,61 +158,112 @@ function cow(c, x, y, k, dir, u, col = rust) {
           oval(c, 46, -16, 1.3, 1.6, coal)
           path(c, 'M30 -18 Q-1 -29 8 -36 Q26 -36 36 -23', col)
         },
-        0.72 - u * 1.17,
+        0.47 - u * 0.77,
       )
     },
     0,
     k,
   )
 }
-function herder(c, x, y, k, u) {
-  group(c, x, y, k, () => {
-    oval(c, 0, -143, 10, 16, coal, null, 1, 0.25)
-    path(c, 'M-7 -131 Q4 -135 11 -119 L4 -84 L20 -64 L-20 -63 L-6 -100Z', rust)
-    path(
-      c,
-      'M-8 -71 L-27 -29 -36 0 -28 -1 M3 -66 L23 -43 36 -5 46 -6 M5 -120 L32 -99 48 -111 M-5 -120 L-27 -99 -15 -82',
-      null,
-      coal,
-      4.2,
-    )
-    path(c, 'M-21 -154 Q-7 -177 10 -152 L17 -141 L-8 -145Z', rust)
-    line(c, 44, -3, 49, -174, coal, 2.4)
-    group(
-      c,
-      0,
-      -130,
-      1,
-      () => path(c, 'M-4 0L-22 -27 5 -35 M-1 0 L-30 -18 -8 -28', null, rust, 4),
-      u * 0.75,
-    )
-    oval(c, 5, -148, 1.6, 1.4, sand)
-  })
+function herder(c, x, y, k, u, d = 1) {
+  group(
+    c,
+    x,
+    y,
+    d * k,
+    () => {
+      path(
+        c,
+        'M-7 -85Q-14 -64 -18 -45 L-34 -5L-24 -3L-37 0L-32 -16L-25 -45L-16 -86 M7 -82L22 -43L34 -8L45 -5L31 -5 L15 -38 L-6 -77',
+        coal,
+      )
+      path(c, 'M-9 -132 Q0 -137 11 -120 L4 -94 L18 -71 L-24 -70 Q-14 -90 -9 -101Z', rust)
+      path(c, 'M-21 -75L14 -78M-14 -88 L6 -89', null, sand, 1.9)
+      for (let i = 0; i < 4; i++) line(c, -10 + i * 5, -88, -15 + i * 8, -78, sand, 1)
+      group(
+        c,
+        1,
+        -131,
+        1,
+        () => {
+          path(c, 'M-6 4 Q-13 -12 -8 -21 Q-1 -31 8 -17 L14 -10 L10 -9 L8 0 L1 -1 L0 4', coal)
+          path(
+            c,
+            'M-12 -11 Q-20 -31 0 -29L10 -20Q-4 -22 -12 -11 M-8 -18Q-32 -23 -33 -38Q-16 -35 -8 -18',
+            rust,
+          )
+          line(c, -11, -14, 8, -20, sand, 1.6)
+          oval(c, 5, -14, 1.5, 1.5, sand)
+        },
+        -0.29 * u,
+      )
+      line(c, -39, -1, -49, -168, coal, 2.15)
+      path(c, 'M-5 -122L-27 -107L-46 -115', null, coal, 4.8)
+      group(
+        c,
+        6,
+        -120,
+        1,
+        () => {
+          path(c, 'M0 0Q9 -1 24 8L43 -11', null, coal, 4.2)
+          path(c, 'M41 -10Q37 -16 40 -17L43 -14L51 -21L49 -15L43 -9', coal)
+        },
+        0.97 - 1.6 * u,
+      )
+    },
+    0,
+    k,
+  )
+}
+function hand(c, x, y, k, angle) {
+  group(
+    c,
+    x,
+    y,
+    k,
+    () => {
+      oval(c, 0, 0, 12, 15, '#74251389')
+      for (let i = -2; i <= 2; i++) line(c, i * 4, -5, i * 7, -31 + Math.abs(i) * 5, '#74251389', 3.8)
+      path(c, 'M-6 9L-9 32L10 33L6 7', '#7425137a')
+    },
+    angle,
+  )
 }
 export function draw(c, { x, t, q, y, k }) {
-  let p = 34 * (t + 0.5),
-    u = S(1.55, 2.15, t),
-    v = S(2.1, 2.55, t)
+  let p = 17 * (t + 0.5),
+    u = S(1.64, 2.08, t),
+    v = S(2.08, 2.53, t)
   layer(c, 'tassili', rock, -p, 1300)
-  alpha(c, 0.53, () => {
-    for (let i = 0; i < 9; i++) {
-      let h = 116 + i * 158 - p
-      cow(c, h, 365 + 23 * sin(i * 2.8), 0.42 + s(i), 1, u, i % 3 ? red : coal)
-      herder(c, h + 73, 367, 0.43, v)
+  alpha(c, 0.46, () => {
+    for (let i = 0; i < 12; i++) {
+      let h = 21 + i * 105 - p
+      if (i === 5 || i === 6) continue
+      let y = 335 + sin(i * 0.6) * 19
+      cow(
+        c,
+        h,
+        y,
+        0.32 + 0.07 * sin(i * 4),
+        i < 5 ? 1 : -1,
+        S(2 + i * 0.055, 2.36 + i * 0.055, t),
+        i % 3 ? rust : coal,
+      )
+      herder(c, h + 54, y + 7, 0.38, v, i < 5 ? 1 : -1)
     }
+    hand(c, 516 - p, 315, 1.22, -0.37)
+    hand(c, 594 - p, 311, 0.91, 0.41)
   })
-  function s(i) {
-    return 0.07 * sin(i)
-  }
-  alpha(c, 0.92, () => {
-    cow(c, 127 - p, 552, 1.28, 1, u)
-    cow(c, 303 - p, 571, 0.93, 1, v, coal)
-    cow(c, 895 - p, 555, 1.28, -1, u)
-    cow(c, 1090 - p, 587, 1.1, -1, v, coal)
-    herder(c, 374 - p, 625, 1.4, u)
-    herder(c, 206 - p, 655, 1, v)
-    herder(c, 807 - p, 618, 1.31, v)
-    herder(c, 1206 - p, 622, 1.6, v)
+  alpha(c, 0.96, () => {
+    // Herd and shepherds face the central clearing. Even the little calf looks up last.
+    cow(c, 71 - p, 533, 1.09, 1, u)
+    cow(c, 1017 - p, 530, 1.0, -1, u)
+    cow(c, 1186 - p, 577, 1.09, -1, v, coal)
+    cow(c, 114 - p, 646, 0.45, 1, S(2.64, 3.01, t), coal)
+    cow(c, 1042 - p, 637, 0.51, -1, S(2.61, 3, t))
+    herder(c, 241 - p, 634, 1.2, v)
+    herder(c, 38 - p, 643, 1.01, u)
+    herder(c, 886 - p, 651, 1.06, v, -1)
+    herder(c, 1163 - p, 642, 1.4, u, -1)
     let r = rand(66)
     for (let j = 0; j < 3; j++) {
       let pts = []
@@ -190,7 +277,7 @@ export function draw(c, { x, t, q, y, k }) {
       oval(c, x + 36, 711, 4, 3, rust)
     }
   })
-  alpha(c, 0.92, () =>
+  alpha(c, 0.97, () =>
     rider(c, x, y, k, q, {
       ink: coal,
       beak: sand,
@@ -223,7 +310,16 @@ export function draw(c, { x, t, q, y, k }) {
       },
     }),
   )
-  alpha(c, 0.24, () => layer(c, 'tassili', rock, -p, 1300))
-  grain(c, 0.16, 15)
+  alpha(c, 0.12, () => layer(c, 'tassili', rock, -p, 1300))
+  let a = 620 - 66 * t
+  rect(
+    c,
+    0,
+    218,
+    1000,
+    564,
+    grad(c, a - 440, 410, a + 390, 690, '#4d171333', '#ffc56200', '#ffda7950', '#ffc56205', '#36100d3d'),
+  )
+  grain(c, 0.082, 15)
   vignette(c, 0.31)
 }

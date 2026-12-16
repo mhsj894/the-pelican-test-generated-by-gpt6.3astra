@@ -1,0 +1,38 @@
+{
+  "frames": 360,
+  "egypt": {
+    "turns": 6,
+    "minRevsPerSecond": 0.6231811150508015,
+    "maxRevsPerSecond": 1.3756534442636337
+  },
+  "han": [
+    {
+      "foot": "far-fore",
+      "contacts": 6,
+      "lift": 0.9996239762521152,
+      "stanceSteps": 210,
+      "maxSlip": 1.1368683772161603e-13
+    },
+    {
+      "foot": "near-fore",
+      "contacts": 6,
+      "lift": 0.9996239762521152,
+      "stanceSteps": 210,
+      "maxSlip": 1.1368683772161603e-13
+    },
+    {
+      "foot": "far-hind",
+      "contacts": 6,
+      "lift": 0.9996239762521152,
+      "stanceSteps": 210,
+      "maxSlip": 1.4210854715202004e-13
+    },
+    {
+      "foot": "near-hind",
+      "contacts": 6,
+      "lift": 0.9996239762521152,
+      "stanceSteps": 210,
+      "maxSlip": 1.4210854715202004e-13
+    }
+  ]
+}

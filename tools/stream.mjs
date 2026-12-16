@@ -60,7 +60,7 @@ async function run(id) {
         '-preset',
         'veryfast',
         '-crf',
-        '18',
+        '16',
         '-g',
         String(fps * 2),
         '.cache/' + name + id + '.mp4',
@@ -99,7 +99,7 @@ async function run(id) {
           let send = Promise.resolve()
           for (let i = a; i < b; i++) {
             let cv = window.renderAt(i / fps)
-            let frame = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.967))
+            let frame = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.991))
             await send
             send = fetch('/' + token + '/' + i, { method: 'POST', body: frame }).then((r) => {
               if (!r.ok) throw Error('frame ' + i)
