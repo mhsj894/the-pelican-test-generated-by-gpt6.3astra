@@ -6,13 +6,15 @@
 
 **第三版 · 137 秒 · 1920 × 1080 · 60 帧/秒 · 120 BPM · 48 kHz 立体声**
 
-[离线播放器](docs/index.html) · [二十幕巡览](checks/Contact.jpg) · [动作校样](checks/Motion.jpg) · [逐幕修订记录](CUT.md) · [检查报告](QA.md)
+**[在线播放](https://mhsj894.github.io/the-pelican-test-generated-by-gpt6.3astra/)** · [下载离线播放器](https://github.com/mhsj894/the-pelican-test-generated-by-gpt6.3astra/releases/download/v3.0.0/Pelican.html) · [第三版发布页](https://github.com/mhsj894/the-pelican-test-generated-by-gpt6.3astra/releases/tag/v3.0.0)
+
+[二十幕巡览](checks/Contact.jpg) · [动作校样](checks/Motion.jpg) · [逐幕修订记录](CUT.md) · [检查报告](QA.md)
 
 ![从撒哈拉岩画到代码绘图，二十种画风的电影画面](checks/Contact.jpg)
 
 ## 观看
 
-用 Chrome 打开 `docs/index.html`。所有场景、笔触与乐谱均随文件提供。加载时浏览器会用几秒钟生成画面缓存和音色。需要固定帧率和原始字体时，请观看随本次交付的 `Pelican.mp4`。
+点击上方的「在线播放」，或用 Chrome 打开下载的 `Pelican.html`。源码包内也可以直接打开 `docs/index.html`。所有场景、笔触与乐谱均随播放器提供。加载时浏览器会用几秒钟生成画面缓存和音色。需要固定帧率的视频时，可按下方步骤在本机渲染。
 
 空格播放或暂停，暂停时左右方向键逐帧，播放时快退或快进五秒。Shift 加方向键切换章节，F 全屏。
 
