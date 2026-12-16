@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>鹈鹕测试 · The Pelican Test</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efc285}
+body{background:#101213;margin:0;color:#e8e4dc;font:14px 'Microsoft YaHei',sans-serif;display:flex;justify-content:center;align-items:center;height:100dvh;overflow:hidden}
+main:empty{display:none}
+#cinema{width:min(100vw,calc((100dvh - 76px)*16/9));position:relative}
+#view{background:black;aspect-ratio:16/9}
+canvas{display:block;width:100%!important;height:auto!important;cursor:pointer}
+#bar{background:#1a1c1e;height:73px;padding:0 18px;display:flex;align-items:center;gap:16px}
+#seek{margin:0;appearance:none;position:absolute;bottom:63px;left:0;width:100%;height:20px;background:linear-gradient(to right,var(--gold) var(--done),#646464 var(--done)) center /100% 4px no-repeat;cursor:pointer;z-index:2}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--gold);width:12px;height:12px;border-radius:100%;box-shadow:0 0 0 3px #13141238}
+#chapters{position:absolute;left:0;bottom:71px;width:100%;pointer-events:none;z-index:3}
+#chapters i{position:absolute;bottom:0;height:4px;width:2px;background:#141519}
+button{border:none;background:none;display:flex;justify-content:center;align-items:center;cursor:pointer;width:30px;height:40px;padding:0;color:inherit}
+button:hover{color:var(--gold)}svg{height:18px;width:18px;fill:currentColor}
+#play{color:#1f2224;width:38px;height:38px;background:var(--gold);border-radius:100%}
+#play:hover{background:#ffdfaa}
+#play.on .start,#play:not(.on) .pause{display:none}
+#part{margin-left:9px;letter-spacing:.12em;font-size:15px;font-weight:500;white-space:nowrap}
+#state,#timer{font:14px Consolas,monospace;white-space:nowrap}
+#state{margin-left:auto;color:#b6ac98;font:12px 'Microsoft YaHei',sans-serif}
+#timer{color:#a19e93}#time{color:#f6f1e5}
+@media(max-width:660px){#bar{gap:6px;padding:0 8px}#state{display:none}#timer{font-size:12px;margin-left:auto}#part{font-size:12px;margin:0;letter-spacing:0}#prev,#next{width:21px}#play{width:30px;height:30px}}
+@media(max-width:410px){#prev,#next{display:none}}
+</style></head><body><section id="cinema" aria-label="鹈鹕测试"><div id="view"></div>
+<div id="chapters"></div><input aria-label="进度" id="seek" type="range" min="0" max="137" value="0" step="any">
+<div id="bar">
+<button id="play" aria-label="播放" title="播放 / 暂停 · 空格"><svg viewBox="0 0 20 20"><path class="start" d="M5 2L18 10 5 18Z"/><path class="pause" d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
+<button id="prev" title="上一幕" aria-label="上一幕"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM17 3L6 10l11 7Z"/></svg></button>
+<button id="next" title="下一幕" aria-label="下一幕"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7Z"/></svg></button>
+<strong id="part">序章</strong><span id="state">120 BPM</span>
+<span id="timer"><span id="time">00:00</span> / 02:17</span>
+<button id="full" title="全屏 · F" aria-label="全屏"><svg viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button>
+</div></section><!--SCRIPTS--></body></html>

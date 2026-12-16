@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@ffmpeg-installer/win32-x64": "^4.1.0",
+    "@ffprobe-installer/win32-x64": "^5.1.0",
+    "esbuild": "^0.28.2",
+    "p5": "^2.4.0",
+    "p5.brush": "^3.3.2",
+    "puppeteer-core": "^24.43.1"
+  }
+}

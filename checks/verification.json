@@ -1,0 +1,143 @@
+{
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "color_space": "bt709",
+      "r_frame_rate": "60/1",
+      "time_base": "1/15360",
+      "start_time": "0.000000",
+      "duration": "137.000000",
+      "nb_frames": "8220"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_time": "0.000000",
+      "duration": "137.000000",
+      "nb_frames": "6423"
+    }
+  ],
+  "format": {
+    "duration": "137.000000",
+    "size": "487364342"
+  },
+  "timestamps": {
+    "count": 8220,
+    "maxErrorSeconds": 3.333333467026023e-7
+  },
+  "sync": [
+    {
+      "time": 2,
+      "delaySamples": 0,
+      "match": 0.9998143308820515
+    },
+    {
+      "time": 5,
+      "delaySamples": 0,
+      "match": 0.9992960559607398
+    },
+    {
+      "time": 17,
+      "delaySamples": 0,
+      "match": 0.999999844612569
+    },
+    {
+      "time": 35,
+      "delaySamples": 0,
+      "match": 0.9991002260460847
+    },
+    {
+      "time": 48,
+      "delaySamples": 0,
+      "match": 0.9996704802316163
+    },
+    {
+      "time": 65,
+      "delaySamples": 0,
+      "match": 0.9992426781524767
+    },
+    {
+      "time": 71,
+      "delaySamples": 0,
+      "match": 0.999917651279752
+    },
+    {
+      "time": 79.5,
+      "delaySamples": 0,
+      "match": 0.9996111032690044
+    },
+    {
+      "time": 83,
+      "delaySamples": 0,
+      "match": 0.999978846833609
+    },
+    {
+      "time": 89,
+      "delaySamples": 0,
+      "match": 0.9999999131729194
+    },
+    {
+      "time": 91.5,
+      "delaySamples": 0,
+      "match": 0.9999001880344724
+    },
+    {
+      "time": 92,
+      "delaySamples": 0,
+      "match": 0.9999999722914159
+    },
+    {
+      "time": 97.5,
+      "delaySamples": 0,
+      "match": 0.9834617167967951
+    },
+    {
+      "time": 103.5,
+      "delaySamples": 0,
+      "match": 0.9999912088890065
+    },
+    {
+      "time": 109,
+      "delaySamples": 0,
+      "match": 0.9999888259341787
+    },
+    {
+      "time": 113,
+      "delaySamples": 0,
+      "match": 0.9999685870902432
+    },
+    {
+      "time": 119,
+      "delaySamples": 0,
+      "match": 0.9999393429007354
+    },
+    {
+      "time": 125,
+      "delaySamples": 0,
+      "match": 0.9997912009506443
+    },
+    {
+      "time": 129,
+      "delaySamples": 0,
+      "match": 0.9816250274162186
+    },
+    {
+      "time": 132,
+      "delaySamples": 0,
+      "match": 0.9351832562167964
+    },
+    {
+      "time": 135.5,
+      "delaySamples": 0,
+      "match": 0.9999033187175365
+    }
+  ],
+  "decoded": true,
+  "sha256": "de4d9b3a4a3a7b0a3c8e173281a14c454324d25692d67d215f6ad356ee9a6331"
+}
