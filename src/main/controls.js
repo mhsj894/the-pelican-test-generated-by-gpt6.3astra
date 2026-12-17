@@ -144,7 +144,9 @@ export function controls(draw, canvas) {
       await new Promise((r) => setTimeout(r, 10))
       window.drawInto(z, start(j) + 1)
     }
-    await audioTasks
+    // drawInto can finish queuing the warm-up frames before the GPU paints them.
+    // Wait for a single snapshot of the small scratch canvas, never the player.
+    await Promise.all([audioTasks, new Promise((done) => tmp.toBlob(done))])
     state.textContent = '120 BPM'
     window.warmed = true
   })()

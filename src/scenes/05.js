@@ -618,7 +618,7 @@ export function draw(c, { t, x, q, k }) {
   group(c, 500, 500, zoom, () => {
     c.translate(-ox, -oy)
     layer(c, '05-summits', world)
-    layer(c, '05-mist', vapor, -93 - t * 20, 1380)
+    layer(c, '05-mist', vapor, -93 - t * 20, 1380, 410, 640)
     for (let j = 0; j < 17; j++) {
       let u = (t * 1.46 + j * 0.31 + 1) % 1
       let Y = 367 + u * 47
@@ -643,9 +643,9 @@ export function draw(c, { t, x, q, k }) {
       )
     }
     iso(c, 'far-temples', shore, 0, 441, 1000, 234, 4.1)
-    alpha(c, 0.62, () => group(c, -200 + t * 12, 79, 1, () => layer(c, '05-mist', vapor, 0, 1380)))
+    alpha(c, 0.62, () => group(c, -200 + t * 12, 79, 1, () => layer(c, '05-mist', vapor, 0, 1380, 410, 640)))
     angler(c, 499 - 5 * t, 619.9 + sin(t * 3) * 0.36, t)
-    alpha(c, 0.69, () => layer(c, '05-cliffs', valley))
+    alpha(c, 0.69, () => layer(c, '05-cliffs', valley, 0, 1000, 445, 755))
     iso(c, 'close', closeBanks, 277, 521, 497, 161, 6.1)
     iso(c, 'ground', ground, 0, 640, 1000, 96, 4.1)
     rider(c, X, 660, k / 8.1, q, {
@@ -680,7 +680,7 @@ export function draw(c, { t, x, q, k }) {
         for (let i = 0; i < 18; i++) line(z, -54 + i * 4, -184, -51 + i * 4, -173, '#292719ac', 0.68)
       },
     })
-    layer(c, '05-boulders', bluff)
+    layer(c, '05-boulders', bluff, 0, 1000, 525)
     iso(
       c,
       'ledge',

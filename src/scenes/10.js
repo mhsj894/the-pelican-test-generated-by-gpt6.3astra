@@ -277,7 +277,7 @@ function puppet(c, t, lift) {
     },
   })
 }
-let leather, shadow
+let leather, shadow, puppetTime
 function fingers(c, x, y, tilt, d) {
   // Back of the hand stays behind the stick. Three curled fingers and the thumb
   // cross in front of it. The wrist extends below the edge of the screen.
@@ -371,20 +371,22 @@ export function draw(c, { x, y, t, q, k }) {
     leather = canvas(800, 800)
     shadow = canvas(260, 260)
   }
-  let z = ctx(leather),
-    s = ctx(shadow)
-  z.clearRect(0, 0, 800, 800)
   // One brief wheelie, held by the rod under the handlebar.
   let h = S(1.28, 1.98, q) * S(4.58, 3.81, q)
   let lift = S(2, 2.45, q) * S(3.66, 3.13, q)
   let angle = -0.156 * lift
-  group(z, 400, 770, 2, () => puppet(z, q, lift))
-  s.clearRect(0, 0, 260, 260)
-  s.drawImage(leather, 0, 0, 260, 260)
-  s.save()
-  s.globalCompositeOperation = 'source-in'
-  rect(s, 0, 0, 260, 260, '#56240b')
-  s.restore()
+  if (q !== puppetTime) {
+    const z = ctx(leather), s = ctx(shadow)
+    z.clearRect(0, 0, 800, 800)
+    group(z, 400, 770, 2, () => puppet(z, q, lift))
+    s.clearRect(0, 0, 260, 260)
+    s.drawImage(leather, 0, 0, 260, 260)
+    s.save()
+    s.globalCompositeOperation = 'source-in'
+    rect(s, 0, 0, 260, 260, '#56240b')
+    s.restore()
+    puppetTime = q
+  }
   for (let d of [-1, 1]) {
     let cx = x + d * 189
     let fire = c.createRadialGradient(cx, 691, 0, cx, 691, 114)

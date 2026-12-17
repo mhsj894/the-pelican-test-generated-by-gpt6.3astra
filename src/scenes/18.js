@@ -443,6 +443,8 @@ export function draw(c, { x, y, t, k, q }) {
     },
     -41 * (t + 0.5),
     1380,
+    218.75,
+    595,
   )
   let sx = 908 - 18 * t,
     sy = 417

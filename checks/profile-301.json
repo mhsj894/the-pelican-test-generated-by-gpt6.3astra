@@ -1,0 +1,316 @@
+{
+  "browser": "Chrome/158.0.8127.109",
+  "sha256": "4872b2b4983d0504bddaba2f01a9f7a1f86621aa90fe301e2c75075f44276708",
+  "warmMs": 5733,
+  "size": [
+    1920,
+    1080
+  ],
+  "end": 137,
+  "overall": {
+    "intervals": 11023,
+    "hz": 81.1,
+    "p95Ms": 21.3,
+    "maxMs": 541.3,
+    "over50ms": 7
+  },
+  "scenes": {
+    "0": {
+      "intervals": 318,
+      "hz": 88.9,
+      "p95Ms": 21.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "1": {
+      "intervals": 430,
+      "hz": 83.3,
+      "p95Ms": 21.3,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "2": {
+      "intervals": 505,
+      "hz": 97.7,
+      "p95Ms": 10.7,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "3": {
+      "intervals": 368,
+      "hz": 71.2,
+      "p95Ms": 21.3,
+      "maxMs": 29.3,
+      "over50ms": 0
+    },
+    "4": {
+      "intervals": 326,
+      "hz": 63.3,
+      "p95Ms": 21.3,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "5": {
+      "intervals": 516,
+      "hz": 100,
+      "p95Ms": 10.7,
+      "maxMs": 10.7,
+      "over50ms": 0
+    },
+    "6": {
+      "intervals": 256,
+      "hz": 49.5,
+      "p95Ms": 29.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "7": {
+      "intervals": 516,
+      "hz": 100,
+      "p95Ms": 10.7,
+      "maxMs": 10.7,
+      "over50ms": 0
+    },
+    "8": {
+      "intervals": 178,
+      "hz": 34.6,
+      "p95Ms": 32,
+      "maxMs": 40,
+      "over50ms": 0
+    },
+    "9": {
+      "intervals": 446,
+      "hz": 86.6,
+      "p95Ms": 10.7,
+      "maxMs": 541.3,
+      "over50ms": 3
+    },
+    "10": {
+      "intervals": 436,
+      "hz": 84.5,
+      "p95Ms": 21.3,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "11": {
+      "intervals": 273,
+      "hz": 53,
+      "p95Ms": 21.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "12": {
+      "intervals": 396,
+      "hz": 76.7,
+      "p95Ms": 21.3,
+      "maxMs": 29.3,
+      "over50ms": 0
+    },
+    "13": {
+      "intervals": 379,
+      "hz": 73.4,
+      "p95Ms": 21.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "14": {
+      "intervals": 516,
+      "hz": 100,
+      "p95Ms": 10.7,
+      "maxMs": 10.7,
+      "over50ms": 0
+    },
+    "15": {
+      "intervals": 295,
+      "hz": 57.2,
+      "p95Ms": 21.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "16": {
+      "intervals": 516,
+      "hz": 100,
+      "p95Ms": 10.7,
+      "maxMs": 10.7,
+      "over50ms": 0
+    },
+    "17": {
+      "intervals": 511,
+      "hz": 99,
+      "p95Ms": 10.7,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "18": {
+      "intervals": 511,
+      "hz": 99,
+      "p95Ms": 10.7,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "19": {
+      "intervals": 516,
+      "hz": 100,
+      "p95Ms": 10.7,
+      "maxMs": 10.7,
+      "over50ms": 0
+    },
+    "20": {
+      "intervals": 470,
+      "hz": 84.4,
+      "p95Ms": 21.3,
+      "maxMs": 40,
+      "over50ms": 0
+    },
+    "21": {
+      "intervals": 1196,
+      "hz": 99.6,
+      "p95Ms": 10.7,
+      "maxMs": 21.3,
+      "over50ms": 0
+    }
+  },
+  "gates": {
+    "1": {
+      "intervals": 53,
+      "hz": 63.1,
+      "p95Ms": 29.3,
+      "maxMs": 50.7,
+      "over50ms": 1
+    },
+    "2": {
+      "intervals": 61,
+      "hz": 72.6,
+      "p95Ms": 21.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "3": {
+      "intervals": 60,
+      "hz": 72.3,
+      "p95Ms": 21.3,
+      "maxMs": 29.3,
+      "over50ms": 0
+    },
+    "4": {
+      "intervals": 50,
+      "hz": 59.5,
+      "p95Ms": 29.3,
+      "maxMs": 29.3,
+      "over50ms": 0
+    },
+    "5": {
+      "intervals": 60,
+      "hz": 71.4,
+      "p95Ms": 21.3,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "6": {
+      "intervals": 61,
+      "hz": 72.6,
+      "p95Ms": 21.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "7": {
+      "intervals": 48,
+      "hz": 57.9,
+      "p95Ms": 29.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "8": {
+      "intervals": 31,
+      "hz": 36.4,
+      "p95Ms": 32,
+      "maxMs": 40,
+      "over50ms": 0
+    },
+    "9": {
+      "intervals": 27,
+      "hz": 31.7,
+      "p95Ms": 40,
+      "maxMs": 40,
+      "over50ms": 0
+    },
+    "10": {
+      "intervals": 57,
+      "hz": 67.9,
+      "p95Ms": 21.3,
+      "maxMs": 21.3,
+      "over50ms": 0
+    },
+    "11": {
+      "intervals": 49,
+      "hz": 57.6,
+      "p95Ms": 29.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "12": {
+      "intervals": 43,
+      "hz": 51.2,
+      "p95Ms": 29.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "13": {
+      "intervals": 67,
+      "hz": 79.8,
+      "p95Ms": 21.3,
+      "maxMs": 29.3,
+      "over50ms": 0
+    },
+    "14": {
+      "intervals": 60,
+      "hz": 71.4,
+      "p95Ms": 29.3,
+      "maxMs": 29.3,
+      "over50ms": 0
+    },
+    "15": {
+      "intervals": 41,
+      "hz": 48.8,
+      "p95Ms": 40,
+      "maxMs": 61.3,
+      "over50ms": 2
+    },
+    "16": {
+      "intervals": 59,
+      "hz": 70.2,
+      "p95Ms": 29.3,
+      "maxMs": 32,
+      "over50ms": 0
+    },
+    "17": {
+      "intervals": 84,
+      "hz": 100,
+      "p95Ms": 10.7,
+      "maxMs": 10.7,
+      "over50ms": 0
+    },
+    "18": {
+      "intervals": 83,
+      "hz": 98.8,
+      "p95Ms": 10.7,
+      "maxMs": 18.7,
+      "over50ms": 0
+    },
+    "19": {
+      "intervals": 84,
+      "hz": 100,
+      "p95Ms": 10.7,
+      "maxMs": 10.7,
+      "over50ms": 0
+    },
+    "20": {
+      "intervals": 71,
+      "hz": 84.5,
+      "p95Ms": 21.3,
+      "maxMs": 50.7,
+      "over50ms": 1
+    }
+  },
+  "errors": []
+}

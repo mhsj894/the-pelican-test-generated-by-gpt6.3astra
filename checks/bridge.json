@@ -1,6 +1,6 @@
 {
   "browser": "Chrome/158.0.8127.109",
-  "sha256": "4872b2b4983d0504bddaba2f01a9f7a1f86621aa90fe301e2c75075f44276708",
+  "sha256": "802bc0a56f402bcaed6b8af5a5d6eebe29c9a534f3686e9602fe128924a20692",
   "size": [
     1920,
     1080
@@ -8,27 +8,27 @@
   "runs": [
     {
       "cached": false,
-      "updates": 128,
-      "updatesPerSecond": 28.7,
-      "p95GapMs": 40
+      "updates": 116,
+      "updatesPerSecond": 24.8,
+      "p95GapMs": 50.7
     },
     {
       "cached": true,
-      "updates": 308,
-      "updatesPerSecond": 59.6,
+      "updates": 376,
+      "updatesPerSecond": 72.8,
       "p95GapMs": 21.3
     },
     {
       "cached": true,
-      "updates": 302,
-      "updatesPerSecond": 58.4,
+      "updates": 371,
+      "updatesPerSecond": 71.9,
       "p95GapMs": 21.3
     },
     {
       "cached": false,
-      "updates": 154,
-      "updatesPerSecond": 29.8,
-      "p95GapMs": 40
+      "updates": 133,
+      "updatesPerSecond": 25.7,
+      "p95GapMs": 48
     }
   ],
   "calls": {
@@ -38,9 +38,9 @@
       "drawImage": 3
     },
     "cached": {
-      "stroke": 828,
-      "fill": 511,
-      "drawImage": 4
+      "stroke": 492,
+      "fill": 389,
+      "drawImage": 9
     }
   },
   "errors": []

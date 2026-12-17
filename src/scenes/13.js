@@ -405,7 +405,7 @@ export function draw(c, { x, y, t, q, k }) {
       c.translate(-500, -500)
       layer(c, '13fjord', fjord, -13 * (t + 0.5) + 5 * shake * sin(52 * t), 1190)
       echo(c, 1156 - 138 * t, 342, t)
-      layer(c, '13bridge', bridge, -138 * (t + 0.5), 2000)
+      layer(c, '13bridge', bridge, -138 * (t + 0.5), 2000, 410)
     },
     0.007 * shake * cos(41 * t),
   )

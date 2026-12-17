@@ -7,6 +7,7 @@ import {
   path,
   grad,
   grain,
+  grainTile,
   vignette,
   rand,
   S,
@@ -22,6 +23,8 @@ import { stencil, electric } from '../rig/light.js'
 
 const black = '#0b0a0b'
 function wall(c) {
+  // The film cycles five different grain patterns, including during the gates.
+  if (window.previewMode) for (let i = 0; i < 5; i++) grainTile(300 + i)
   let r = rand(83)
   rect(c, 0, 210, 1600, 580, grad(c, 0, 215, 0, 782, '#0a0b0d', '#514d47', '#161413'))
   // A canted lancet of light cast by a window outside the frame.

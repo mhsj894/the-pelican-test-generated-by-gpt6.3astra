@@ -16,6 +16,7 @@ import {
   grain,
   group,
   layer,
+  previewLayer,
   bake,
   vignette,
 } from '../kit/index.js'
@@ -428,6 +429,11 @@ function verge(c) {
   }
 }
 function feather(c, outline, palette, seed) {
+  previewLayer(c, '12-feathers-' + seed, -146, -296, 328, 170, (z) => {
+    brushFeathers(z, outline, palette, seed)
+  }, 3)
+}
+function brushFeathers(c, outline, palette, seed) {
   let r = rand(seed)
   c.save()
   c.clip(new Path2D(outline))
@@ -471,7 +477,7 @@ export function draw(c, { t, q, x, y, k }) {
     halo(c, lampX, lampY, 42, '#ffb5367d', 0.38 + 0.62 * S(0, 1, 1 - Math.abs(x - lampX) / 198))
   }
   halo(c, 864 - 19 * (t + 0.5), 498, 48, '#ffba2b80', 0.46 + 0.41 * sin(t * TAU))
-  layer(c, '12road', road, -58 * (t + 0.5), 1440)
+  layer(c, '12road', road, -58 * (t + 0.5), 1440, 565)
   // The moon is high to the right. Project the moving spokes into the ochre.
   group(c, x, y, 1, () => {
     c.transform(1, 0, 0.48, -0.215, 0, 0)
@@ -512,7 +518,7 @@ export function draw(c, { t, q, x, y, k }) {
       feather(z, wing, ['#437783', '#eff5c4', light, '#8db5c1'], 67)
     },
   })
-  layer(c, '12irises', verge, -136 * (t + 0.5), 2000)
+  layer(c, '12irises', verge, -136 * (t + 0.5), 2000, 675)
   grain(c, 0.13)
   vignette(c, 0.19)
 }

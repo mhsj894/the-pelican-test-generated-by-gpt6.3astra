@@ -232,7 +232,7 @@ function seat(c, t) {
       },
     })
   }
-  layer(c, '21-desk', desk)
+  layer(c, '21-desk', desk, 0, 1000, 415)
   grain(c, 0.041)
   vignette(c, 0.35)
 }

@@ -240,7 +240,9 @@ function flyingMail(c, X, Y, q, j) {
     0.22 * sin(q * 3 + j),
   )
 }
-function postcard(c, q) {
+let gifTime
+function updatePostcard(q) {
+  if (q === gifTime) return
   if (!gif) {
     gif = canvas(240, 124)
     z = gif.getContext('2d', { willReadFrequently: true })
@@ -355,6 +357,10 @@ function postcard(c, q) {
       }
     }
   z.putImageData(img, 0, 0)
+  gifTime = q
+}
+function postcard(c, q) {
+  updatePostcard(q)
   c.save()
   c.imageSmoothingEnabled = false
   c.drawImage(gif, 173, 374, 480, 248)

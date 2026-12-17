@@ -77,7 +77,8 @@ try {
   fs.mkdirSync('review', { recursive: true })
   fs.writeFileSync('review/bridge.json', JSON.stringify(report, null, 2) + '\n')
   const { vector, cached } = result.calls
-  if (errors.length || cached.stroke >= vector.stroke || cached.drawImage !== vector.drawImage + 1)
+  // One bridge, two shop fronts and three boats replace their individual brush strokes.
+  if (errors.length || cached.stroke >= vector.stroke || cached.drawImage !== vector.drawImage + 6)
     process.exitCode = 1
 } finally {
   await browser.close()

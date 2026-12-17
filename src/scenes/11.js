@@ -15,6 +15,7 @@ import {
   grain,
   group,
   layer,
+  previewLayer,
 } from '../kit/index.js'
 import { rider, wing } from '../rig/bird.js'
 const key = '#172c37',
@@ -225,11 +226,13 @@ function hat(c, x, y, k, a) {
     y,
     k,
     () => {
-      path(c, 'M-47 0 Q-3 -30 0 -29 Q14 -26 47 0 Q5 5 -47 0Z', reed, key, 2.1)
-      for (let i = 0; i < 21; i++) line(c, 1, -26, -41 + i * 4, 0.1, i % 3 ? '#795029' : '#fbe29e', 0.82)
-      line(c, -23, -12, 20, -12, '#7b623a', 0.75)
-      path(c, 'M-45 0Q0 5 45 0 L46 3 Q-1 9 -46 3Z', '#8a542f', key, 0.85)
-      oval(c, 0, -27, 5.3, 2.8, '#e4b16b', key, 1)
+      previewLayer(c, '11-hat', -51, -34, 102, 44, (c) => {
+        path(c, 'M-47 0 Q-3 -30 0 -29 Q14 -26 47 0 Q5 5 -47 0Z', reed, key, 2.1)
+        for (let i = 0; i < 21; i++) line(c, 1, -26, -41 + i * 4, 0.1, i % 3 ? '#795029' : '#fbe29e', 0.82)
+        line(c, -23, -12, 20, -12, '#7b623a', 0.75)
+        path(c, 'M-45 0Q0 5 45 0 L46 3 Q-1 9 -46 3Z', '#8a542f', key, 0.85)
+        oval(c, 0, -27, 5.3, 2.8, '#e4b16b', key, 1)
+      }, 3)
     },
     a,
   )
@@ -373,14 +376,16 @@ export function draw(c, { t, q, x, y, k }) {
   const lift = S(1.55, 2.86, t),
     release = S(4.37, 5.49, t)
   layer(c, '11coast', coast, -12 * (t + 0.5), 1120)
-  layer(c, '11pines', wood, -47 * (t + 0.5), 1400)
+  layer(c, '11pines', wood, -47 * (t + 0.5), 1400, 218.75, 630)
   alpha(c, 0.33 * gust, () =>
     rect(c, 0, 210, 1000, 500, grad(c, 0, 212, 0, 650, '#0e3855', '#14345055', '#eeeecc11')),
   )
-  layer(c, '11-ochre', rainRoad, -110 * (t + 0.5), 1810)
+  layer(c, '11-ochre', rainRoad, -110 * (t + 0.5), 1810, 580)
   const H = 1112 - t * 124
-  for (let i = 0; i < 3; i++)
+  for (let i = 0; i < 3; i++) {
+    if (window.previewMode && H + i * 84 > 1080) continue
     traveler(c, H + i * 84, 613 + i * 5, 0.76 + 0.05 * i, t + i, [red, blue, '#587e6c'][i], i === 0)
+  }
   // The first traveller's straw hat flies off and comes to rest on the pelican.
   const bob = -2.3 * cos(t * 4 * pi)
   let X = (H - 14.4) * (1 - lift) + lift * (x + k * 30) - release * 737
@@ -396,6 +401,7 @@ export function draw(c, { t, q, x, y, k }) {
     let u = (t * 2 + rain() * 5 + 4) % 1
     let dx = ((rain() * 1800 + 2100 - t * 110) % 1800) - 401,
       dy = 598 + 123 * rain()
+    if (window.previewMode && (dx < -14 || dx > 1014)) continue
     alpha(c, gust * (1 - u) * 0.9, () => oval(c, dx, dy, 1 + u * 11, 0.6 + u * 1.7, null, paper, 0.97))
   }
   rider(c, x, y, k, q, {
@@ -445,11 +451,13 @@ export function draw(c, { t, q, x, y, k }) {
       for (let i = 0; i < 6; i++) path(z, 'M' + (-7 + i * 5) + ' -235q9 15 8 23', null, blue, 0.6)
     },
     wingHatch(z) {
-      path(z, wing, blue, key, 1.5)
-      for (let j = 0; j < 7; j++)
-        for (let i = 0; i < 12; i++)
-          for (let v of [2, 5, 8])
-            oval(z, i * 18 - 110 + (j % 2) * 9, j * 7 - 181, v, v, blue, paper, 0.77)
+      previewLayer(z, '11-wing', -124, -198, 220, 74, (z) => {
+        path(z, wing, blue, key, 1.5)
+        for (let j = 0; j < 7; j++)
+          for (let i = 0; i < 12; i++)
+            for (let v of [2, 5, 8])
+              oval(z, i * 18 - 110 + (j % 2) * 9, j * 7 - 181, v, v, blue, paper, 0.77)
+      }, 3)
     },
     behind(z) {
       let dy = sin(t * 7) * 6 + gust * 19
@@ -483,12 +491,14 @@ export function draw(c, { t, q, x, y, k }) {
       alpha(c, 1 - age, () => line(c, dx, dy, dx - 2, dy + 5, paper, 1.43))
     }
   })
-  layer(c, '11-reeds', reeds, -74 * (t + 0.5), 1630)
+  layer(c, '11-reeds', reeds, -74 * (t + 0.5), 1630, 650)
   alpha(c, 0.12 + 0.63 * gust, () => {
     for (let i = 0; i < 541; i++) {
       let a = ((rain() * 1600 + 2600 - t * 331) % 1210) - 80,
         b = ((1200 + rain() * 900 + t * 697) % 720) + 125,
         h = 17 + rain() * 64
+      // Consume the same seeded samples even for rain wholly outside the frame.
+      if (window.previewMode && (a < -2 || a - 0.476 * h > 1002 || b + h < 217 || b > 783)) continue
       line(c, a, b, a - h * 0.476, b + h, i % 4 ? '#1727369e' : '#fff7dfdd', i % 6 ? 0.51 : 1.12)
     }
   })

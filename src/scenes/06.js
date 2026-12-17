@@ -13,7 +13,7 @@ import {
   path,
   alpha,
   rand,
-  bake,
+  previewLayer,
   layer,
   grain,
   vignette,
@@ -248,31 +248,33 @@ function city(c) {
 }
 function junk(c, x, y, k, mast, t = 0) {
   group(c, x, y, k, () => {
-    oval(c, 0, 5, 141, 10, '#5c4b3830')
-    for (let j = 0; j < 13; j++)
-      path(c, 'M' + (-139 + j * 11) + ' ' + j * 1.6 + ' q55 5 87 -1', null, '#5f6050a8', 1)
-    path(c, 'M-163 -37 Q-41 -18 155 -42 L130 -3 Q8 8 -136 -1Z', '#a57448', I, 2)
-    path(c, 'M-154 -29 Q-45 -13 151 -34 M-145 -15 Q-40 1 137 -19', null, I, 1.3)
-    for (let j = -128; j < 134; j += 16) line(c, j, -18, j + 3, -3, I, 0.9)
-    path(c, 'M-100 -32L-99 -67 Q-83 -91 -57 -89 L55 -83 Q72 -79 78 -46 L78 -34Z', '#c6a06e', I, 2)
-    path(
-      c,
-      'M-75 -31 Q-72 -72 -94 -70 M-70 -32 Q-65 -88 -91 -76 M-55 -88 Q-26 -86 -34 -31 M46 -83 Q73 -82 69 -34',
-      null,
-      I,
-      1.4,
-    )
-    for (let j = -49; j < 67; j += 7)
-      path(c, 'M' + j + ' -82 Q' + (j + 15) + ' -77 ' + (j + 11) + ' -34', null, I, 0.8)
-    if (mast) {
-      line(c, 11, -83, 11, -210, I, 4)
-      path(c, 'M-78 -190 Q-99 -150 -79 -100 L14 -94 Q-6 -151 10 -202Z', '#dfc698', I, 1.8)
-      for (let i = 0; i < 6; i++)
-        line(c, -80 - sin(i * 0.61) * 8, -187 + 16 * i, 7 - sin(i * 0.61) * 10, -197 + 19 * i, I, 1)
-      line(c, 10, -205, -144, -35, I, 1.1)
-      line(c, 10, -205, 122, -35, I, 1.1)
-    }
-    person(c, 107, -35, 0.81, 5, 1, 0.43)
+    previewLayer(c, mast ? '06-sail' : '06-junk', -168, -216, 328, 244, (c) => {
+      oval(c, 0, 5, 141, 10, '#5c4b3830')
+      for (let j = 0; j < 13; j++)
+        path(c, 'M' + (-139 + j * 11) + ' ' + j * 1.6 + ' q55 5 87 -1', null, '#5f6050a8', 1)
+      path(c, 'M-163 -37 Q-41 -18 155 -42 L130 -3 Q8 8 -136 -1Z', '#a57448', I, 2)
+      path(c, 'M-154 -29 Q-45 -13 151 -34 M-145 -15 Q-40 1 137 -19', null, I, 1.3)
+      for (let j = -128; j < 134; j += 16) line(c, j, -18, j + 3, -3, I, 0.9)
+      path(c, 'M-100 -32L-99 -67 Q-83 -91 -57 -89 L55 -83 Q72 -79 78 -46 L78 -34Z', '#c6a06e', I, 2)
+      path(
+        c,
+        'M-75 -31 Q-72 -72 -94 -70 M-70 -32 Q-65 -88 -91 -76 M-55 -88 Q-26 -86 -34 -31 M46 -83 Q73 -82 69 -34',
+        null,
+        I,
+        1.4,
+      )
+      for (let j = -49; j < 67; j += 7)
+        path(c, 'M' + j + ' -82 Q' + (j + 15) + ' -77 ' + (j + 11) + ' -34', null, I, 0.8)
+      if (mast) {
+        line(c, 11, -83, 11, -210, I, 4)
+        path(c, 'M-78 -190 Q-99 -150 -79 -100 L14 -94 Q-6 -151 10 -202Z', '#dfc698', I, 1.8)
+        for (let i = 0; i < 6; i++)
+          line(c, -80 - sin(i * 0.61) * 8, -187 + 16 * i, 7 - sin(i * 0.61) * 10, -197 + 19 * i, I, 1)
+        line(c, 10, -205, -144, -35, I, 1.1)
+        line(c, 10, -205, 122, -35, I, 1.1)
+      }
+      person(c, 107, -35, 0.81, 5, 1, 0.43)
+    })
     let sweep = 19 * sin(t * 4)
     line(c, 119, -87, 163 + sweep, 10, I, 2.5)
     line(c, 119, -87, 125, -62, pale, 0.6)
@@ -372,49 +374,40 @@ function bridge(c) {
     }
   }
 }
-// The bridge moves as a single layer. Keep its original vector paths for frame export.
-function drawBridge(c) {
-  if (!window.previewMode) return bridge(c)
-  // Align the crop with the 1080p pixel grid and leave room for the gate zoom.
-  const left = -875, top = 443.75, width = 1800, height = 350
-  const deck = bake('06-bridge', (z) => {
-    z.translate(-left, 0)
-    bridge(z)
-  }, width, height, 1.92, top)
-  c.drawImage(deck, left, top, width, height)
-}
 function stall(c, x, y, k, cloth, merch, t) {
   group(c, x, y, k, () => {
     oval(c, 0, 0, 66, 5, '#6e341c58')
     let reaction = S(merch ? 1.43 : 4.42, merch ? 1.69 : 4.73, t)
     person(c, -4, -4, 0.77, merch ? 2 : 8, 1 - 2 * reaction, reaction)
-    for (let j of [-48, 48]) line(c, j, 1, j, -84, I, 4)
-    path(c, 'M-73 -68 L-34 -101 L74 -97 L61 -67Z', cloth, I, 1.6)
-    for (let i = 0; i < 8; i++) {
-      let x = -73 + i * 16.5
-      path(c, 'M' + x + ' -68 q7 19 17 0Z', cloth, I, 1.3)
-      line(c, x, -68, x * 0.76 + 21, -98, I, 0.8)
-    }
-    rect(c, -43, -28, 86, 25, '#8f603d', I, 1.6)
-    for (let i = 0; i < 11; i++) {
-      oval(c, -34 + 6 * i, -31, 5, 6, i % 2 ? '#9f552f' : pale, I, 1)
-      oval(c, -27 + 5 * i, -38, 4, 5, i % 2 ? pale : '#ab7152', I, 1)
-    }
-    for (let j of [-43, -31, -19, -7, 5, 17, 29, 41]) line(c, j, -27, j, -6, '#d5a576', 0.7)
-    for (let j of [-38, 40]) {
-      oval(c, j, -52, 8, 11, '#903e27', I, 1.6)
-      line(c, j, -38, j, -65, I, 1)
-      line(c, j - 2, -59, j - 2, -45, pale, 1)
-    }
-    line(c, 44, -99, 44, -156, I, 3)
-    rect(c, 44, -152, 29, 65, merch ? '#dbc596' : vermilion, I, 1)
-    txt(c, merch ? '茶' : '酒', 59, -125, 24, merch ? I : pale, kai, 'center', 600)
+    previewLayer(c, merch ? '06-tea' : '06-wine', -78, -160, 160, 166, (c) => {
+      for (let j of [-48, 48]) line(c, j, 1, j, -84, I, 4)
+      path(c, 'M-73 -68 L-34 -101 L74 -97 L61 -67Z', cloth, I, 1.6)
+      for (let i = 0; i < 8; i++) {
+        let x = -73 + i * 16.5
+        path(c, 'M' + x + ' -68 q7 19 17 0Z', cloth, I, 1.3)
+        line(c, x, -68, x * 0.76 + 21, -98, I, 0.8)
+      }
+      rect(c, -43, -28, 86, 25, '#8f603d', I, 1.6)
+      for (let i = 0; i < 11; i++) {
+        oval(c, -34 + 6 * i, -31, 5, 6, i % 2 ? '#9f552f' : pale, I, 1)
+        oval(c, -27 + 5 * i, -38, 4, 5, i % 2 ? pale : '#ab7152', I, 1)
+      }
+      for (let j of [-43, -31, -19, -7, 5, 17, 29, 41]) line(c, j, -27, j, -6, '#d5a576', 0.7)
+      for (let j of [-38, 40]) {
+        oval(c, j, -52, 8, 11, '#903e27', I, 1.6)
+        line(c, j, -38, j, -65, I, 1)
+        line(c, j - 2, -59, j - 2, -45, pale, 1)
+      }
+      line(c, 44, -99, 44, -156, I, 3)
+      rect(c, 44, -152, 29, 65, merch ? '#dbc596' : vermilion, I, 1)
+      txt(c, merch ? '茶' : '酒', 59, -125, 24, merch ? I : pale, kai, 'center', 600)
+    })
   })
 }
 export function draw(c, { t, x, y, k, q }) {
   paper(c, '#d6c9a9', 'river')
   let center = 500 + (3 - t) * 140
-  alpha(c, 0.81, () => layer(c, '06-city', city, -(t + 0.55) * 42, 1350))
+  alpha(c, 0.81, () => layer(c, '06-city', city, -(t + 0.55) * 42, 1350, 218.75, 430))
   layer(
     c,
     '06-river',
@@ -435,6 +428,7 @@ export function draw(c, { t, x, y, k, q }) {
     },
     -(t + 0.5) * 50,
     1410,
+    395,
   )
   junk(c, 163 + 25 * t, 462 + sin(t * 2) * 1.8, 0.48, false, t)
   junk(c, 1024 - 81 * t, 469 + sin(t * 2.3) * 1.7, 0.51, true, t)
@@ -454,7 +448,8 @@ export function draw(c, { t, x, y, k, q }) {
     })
   }
   group(c, center, 0, 1, () => {
-    drawBridge(c)
+    // Crop on the 1080p grid with a margin for the gate zoom.
+    previewLayer(c, '06-bridge', -875, 443.75, 1800, 350, bridge, 1.92)
     stall(c, -307, arc(-307) - 44, 0.91, '#ba8756', true, t)
     stall(c, 332, arc(332) - 41, 0.98, '#63807a', false, t)
     let r = rand(314)

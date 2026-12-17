@@ -99,7 +99,46 @@ export function stencil(c, x, y, k, t, color, light = false, turn = 0) {
     turn,
   )
 }
+// The ordinary beam and its three afterimages share the same rigid outlines.
+// Only the Lissajous deformation needs every intermediate point on each spoke.
+let chassis, plumage
+function rigidBeam(t, x, y, k, turn) {
+  if (!chassis) {
+    const rims = [-90, 96].flatMap((X) => [
+      arc(X, -55, 53.4), arc(X, -55, 48.8), arc(X, -55, 4, 12),
+    ])
+    chassis = trace([
+      ...rims, ...frameD.split(/(?=M)/).map(plot),
+      arc(0, -65, 11, 28), plot('M-61 -146 Q-36 -151 -23 -144 L-42 -139Z'),
+    ])
+    plumage = trace([
+      ...[neck, pouch, bill, wing].map(plot), arc(34, -260, 7, 20), arc(36, -260, 2, 12),
+    ])
+  }
+  const m = pose(t), p = new Path2D(chassis)
+  p.addPath(plumage, { f: m.bob })
+  for (const X of [-90, 96]) {
+    for (let j = 0; j < 10; j++) {
+      const a = (TAU * j) / 10 + m.wheel
+      p.moveTo(X, -55)
+      p.lineTo(X + 5.38 * 9 * cos(a), -55 + 5.38 * 9 * sin(a))
+    }
+    p.addPath(trace([arc(X + 45 * cos(m.wheel), -55 + 45 * sin(m.wheel), 2.6, 12)]))
+  }
+  for (const [A, B, C] of m.legs) {
+    p.moveTo(...A)
+    p.lineTo(...B)
+    p.lineTo(...C)
+    p.lineTo(C[0] + 14, C[1])
+    p.lineTo(...C)
+    p.lineTo(0, -65)
+  }
+  const world = new Path2D(), a = k * cos(turn), b = k * sin(turn)
+  world.addPath(p, { a, b, c: -b, d: a, e: x, f: y })
+  return world
+}
 function beam(t, x, y, k, turn, bend) {
+  if (window.previewMode && !bend) return rigidBeam(t, x, y, k, turn)
   const { segments } = vectors(t)
   let n = 0,
     N = segments.reduce((sum, l) => sum + l.length - 1, 0)

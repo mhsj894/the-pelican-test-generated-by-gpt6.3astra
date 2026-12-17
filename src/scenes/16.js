@@ -413,7 +413,9 @@ function staticArt() {
     g.l(x + 6, 120, x + 2, 123, 7, 2)
   }
 }
+let spriteTime
 function cycle(q) {
+  if (q === spriteTime) return
   const c = ctx(sprite),
     { r, l, dot, ring, shape } = tools(c),
     m = pose(q),
@@ -564,6 +566,7 @@ function cycle(q) {
   r(-4, -38, 5, 1, 6)
   r(6, -35, 4, 1, 6)
   c.restore()
+  spriteTime = q
 }
 export function draw(c, { t, q, x, y }) {
   staticArt()

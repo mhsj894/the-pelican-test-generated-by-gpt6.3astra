@@ -126,12 +126,37 @@ export function bake(key, fn, w = 1000, h = 562.5, scale = 1.92, top = TOP) {
   if (cache.size > (window.previewMode ? 96 : 30)) cache.delete(cache.keys().next().value)
   return b
 }
-export function layer(c, key, fn, dx = 0, w = 1000) {
-  let b = bake(key, fn, w)
-  c.drawImage(b, dx, TOP, w, 562.5)
+// Trim empty rows from scrolling layers. Coordinates stay in scene units, with
+// the edges rounded out to whole 1080p pixels to keep hairlines on the same grid.
+export function layer(c, key, fn, dx = 0, w = 1000, minY = TOP, maxY = BOT) {
+  if (window.previewMode && (minY > TOP || maxY < BOT)) {
+    const top = Math.floor(minY * 1.92) / 1.92
+    const height = Math.ceil(maxY * 1.92) / 1.92 - top
+    const strip = bake(key + '-strip', fn, w, height, 1.92, top)
+    c.drawImage(strip, dx, top, w, height)
+    return
+  }
+  c.drawImage(bake(key, fn, w), dx, TOP, w, 562.5)
 }
-export function grain(c, strength = 0.13, seed = 7) {
-  let b = bake(
+// Small, rigid details move with their parent's transform. Frame export keeps the
+// original paths. Keys identify artwork, never a time or a position on screen.
+export function previewLayer(c, key, x, y, w, h, paint, scale = 2) {
+  if (!window.previewMode) return paint(c)
+  const tile = bake(
+    key,
+    (z) => {
+      z.translate(-x, 0)
+      paint(z)
+    },
+    w,
+    h,
+    scale,
+    y,
+  )
+  c.drawImage(tile, x, y, w, h)
+}
+export function grainTile(seed) {
+  return bake(
     'grain' + seed,
     (z) => {
       let r = rand(seed),
@@ -148,6 +173,9 @@ export function grain(c, strength = 0.13, seed = 7) {
     1,
     0,
   )
+}
+export function grain(c, strength = 0.13, seed = 7) {
+  const b = grainTile(seed)
   alpha(c, strength, () => {
     c.scale(0.55, 0.55)
     c.fillStyle = c.createPattern(b, 'repeat')
