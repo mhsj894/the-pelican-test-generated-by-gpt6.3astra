@@ -13,6 +13,7 @@ import {
   path,
   alpha,
   rand,
+  bake,
   layer,
   grain,
   vignette,
@@ -371,6 +372,17 @@ function bridge(c) {
     }
   }
 }
+// The bridge moves as a single layer. Keep its original vector paths for frame export.
+function drawBridge(c) {
+  if (!window.previewMode) return bridge(c)
+  // Align the crop with the 1080p pixel grid and leave room for the gate zoom.
+  const left = -875, top = 443.75, width = 1800, height = 350
+  const deck = bake('06-bridge', (z) => {
+    z.translate(-left, 0)
+    bridge(z)
+  }, width, height, 1.92, top)
+  c.drawImage(deck, left, top, width, height)
+}
 function stall(c, x, y, k, cloth, merch, t) {
   group(c, x, y, k, () => {
     oval(c, 0, 0, 66, 5, '#6e341c58')
@@ -442,7 +454,7 @@ export function draw(c, { t, x, y, k, q }) {
     })
   }
   group(c, center, 0, 1, () => {
-    bridge(c)
+    drawBridge(c)
     stall(c, -307, arc(-307) - 44, 0.91, '#ba8756', true, t)
     stall(c, 332, arc(332) - 41, 0.98, '#63807a', false, t)
     let r = rand(314)

@@ -6,7 +6,7 @@
 
 **第三版 · 137 秒 · 1920 × 1080 · 60 帧/秒 · 120 BPM · 48 kHz 立体声**
 
-**[在线播放](https://mhsj894.github.io/the-pelican-test-generated-by-gpt6.3astra/)** · [下载离线播放器](https://github.com/mhsj894/the-pelican-test-generated-by-gpt6.3astra/releases/download/v3.0.0/Pelican.html) · [第三版发布页](https://github.com/mhsj894/the-pelican-test-generated-by-gpt6.3astra/releases/tag/v3.0.0)
+**[在线播放](https://mhsj894.github.io/the-pelican-test-generated-by-gpt6.3astra/)** · [下载离线播放器](https://github.com/mhsj894/the-pelican-test-generated-by-gpt6.3astra/releases/download/v3.0.1/Pelican.html) · [v3.0.1 发布页](https://github.com/mhsj894/the-pelican-test-generated-by-gpt6.3astra/releases/tag/v3.0.1)
 
 [二十幕巡览](checks/Contact.jpg) · [动作校样](checks/Motion.jpg) · [逐幕修订记录](CUT.md) · [检查报告](QA.md)
 
@@ -17,6 +17,8 @@
 点击上方的「在线播放」，或用 Chrome 打开下载的 `Pelican.html`。源码包内也可以直接打开 `docs/index.html`。所有场景、笔触与乐谱均随播放器提供。加载时浏览器会用几秒钟生成画面缓存和音色。需要固定帧率的视频时，可按下方步骤在本机渲染。
 
 空格播放或暂停，暂停时左右方向键逐帧，播放时快退或快进五秒。Shift 加方向键切换章节，F 全屏。
+
+v3.0.1 优化了 00:35 至 00:41 的《清明上河图》。播放器预先绘制虹桥的桥拱、木纹与栏杆，播放时只需移动这层画面。桥上的行人依次回头，孩子手里的风车仍跟着车轮转。离线逐帧导出保留原来的矢量绘制。
 
 第三版保留时长、原谱和过框节奏，重绘片头、二十幕和发布会。埃及段保留侧脸，踏板与墙面持续运动。汉代四蹄交替着地，车夫手中的缰绳跟着马头起伏。
 
@@ -38,7 +40,7 @@
 
 ## 复现
 
-本次环境为 Windows x64、Node 24、Google Chrome。依赖通过 package-lock.json 锁定。Node 20 以上可用，CHROME、FFMPEG、FFPROBE 环境变量可覆盖默认路径。源码包带有可直接打开的 `docs/index.html`。MP4 与源码包分开提供。
+本次环境为 Windows x64、Node 24、Google Chrome。依赖通过 package-lock.json 锁定。Node 20 以上可用，CHROME、FFMPEG、FFPROBE 环境变量可覆盖默认路径。源码包带有可直接打开的 `docs/index.html`。需要 MP4 时可在本地生成。
 
 ```powershell
 npm.cmd ci
@@ -53,6 +55,7 @@ node tools/verify.mjs
 node tools/scan.mjs
 node tools/plates.mjs
 node tools/check.mjs
+node tools/check-bridge.mjs
 node tools/playthrough.mjs
 ```
 
